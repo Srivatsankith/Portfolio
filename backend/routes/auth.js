@@ -3,11 +3,14 @@ const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 
 const Admin = require("../models/Admin");
+const auth = require("../middleware/authMiddleware");
 
 const SECRET = process.env.JWT_SECRET;
 if (!SECRET) {
   throw new Error("FATAL ERROR: JWT_SECRET is not defined.");
 }
+
+router.get("/session", auth, (req, res) => res.sendStatus(204));
 
 router.post("/login", async (req, res) => {
   const { username, password } = req.body;

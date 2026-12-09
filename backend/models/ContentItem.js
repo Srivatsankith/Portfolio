@@ -25,6 +25,10 @@ const contentItemSchema = new mongoose.Schema(
       type: String,
       default: ""
     },
+    certificateUrl: {
+      type: String,
+      default: ""
+    },
     skills: {
       type: [String],
       default: []

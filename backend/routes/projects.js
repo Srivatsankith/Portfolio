@@ -12,7 +12,7 @@ function serializeProject(project) {
     image: project.image,
     techStack: project.techStack,
     metrics: project.metrics,
-    githubUrl: project.githubUrl,
+    githubUrl: project.githubUrl?.trim() || project.github?.trim() || "",
     liveUrl: project.liveUrl,
     videoUrl: project.videoUrl || "",
     category: project.category || "",
@@ -29,7 +29,6 @@ function buildProjectData(body) {
     description: body.description,
     techStack: body.techStack || [], // Ensure it's an array
     metrics: body.metrics || [], // Ensure it's an array
-    githubUrl: body.githubUrl || "",
     liveUrl: body.liveUrl || "",
     videoUrl: body.videoUrl || "",
     category: body.category || "General", // Default category
@@ -38,6 +37,11 @@ function buildProjectData(body) {
   };
   if (body.image !== undefined) {
     data.image = body.image;
+  }
+  const github = body.githubUrl ?? body.github;
+  if (typeof github === "string") {
+    data.githubUrl = github.trim();
+    data.github = data.githubUrl;
   }
   return data;
 }

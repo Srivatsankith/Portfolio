@@ -8,6 +8,7 @@ const projectSchema = new mongoose.Schema(
     techStack: [{ type: String }],
     metrics: [{ type: String }],
     githubUrl: { type: String },
+    github: { type: String },
     liveUrl: { type: String },
     videoUrl: { type: String },
     category: { type: String, default: "General" },

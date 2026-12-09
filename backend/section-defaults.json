@@ -1,0 +1,154 @@
+{
+  "about": {
+    "bio": "I’m a fourth-year B.Tech Information Science student at M S Ramaiah University of Applied Sciences, focused on Artificial Intelligence and Machine Learning. I build end-to-end AI solutions across computer vision, and predictive modeling, using Python, TensorFlow, Scikit-learn, Flask, and modern web technologies to solve real-world problems."
+  },
+  "skills": [
+    {
+      "name": "Python",
+      "level": "Intermediate",
+      "category": "languages",
+      "example": "",
+      "url": ""
+    },
+    {
+      "name": "Java",
+      "level": "Intermediate",
+      "category": "languages",
+      "example": "",
+      "url": ""
+    },
+    {
+      "name": "C / C++",
+      "level": "Basic",
+      "category": "languages",
+      "example": "",
+      "url": ""
+    },
+    {
+      "name": "JavaScript",
+      "level": "Intermediate",
+      "category": "languages",
+      "example": "",
+      "url": ""
+    },
+    {
+      "name": "HTML & CSS",
+      "level": "Advanced",
+      "category": "languages",
+      "example": "",
+      "url": ""
+    },
+    {
+      "name": "Scikit-learn",
+      "level": "Intermediate",
+      "category": "libraries",
+      "example": "",
+      "url": ""
+    },
+    {
+      "name": "TensorFlow",
+      "level": "Basic",
+      "category": "libraries",
+      "example": "",
+      "url": ""
+    },
+    {
+      "name": "OpenCV",
+      "level": "Intermediate",
+      "category": "libraries",
+      "example": "",
+      "url": ""
+    },
+    {
+      "name": "Flask",
+      "level": "Intermediate",
+      "category": "libraries",
+      "example": "",
+      "url": ""
+    },
+    {
+      "name": "Generative AI",
+      "level": "Intermediate",
+      "category": "libraries",
+      "example": "",
+      "url": ""
+    },
+    {
+      "name": "MongoDB",
+      "level": "Intermediate",
+      "category": "databases",
+      "example": "",
+      "url": ""
+    },
+    {
+      "name": "MySQL",
+      "level": "Intermediate",
+      "category": "databases",
+      "example": "",
+      "url": ""
+    },
+    {
+      "name": "Git",
+      "level": "Intermediate",
+      "category": "tools",
+      "example": "",
+      "url": ""
+    },
+    {
+      "name": "GitHub",
+      "level": "Intermediate",
+      "category": "tools",
+      "example": "",
+      "url": ""
+    },
+    {
+      "name": "VS Code",
+      "level": "Intermediate",
+      "category": "tools",
+      "example": "",
+      "url": ""
+    },
+    {
+      "name": "Google Colab",
+      "level": "Intermediate",
+      "category": "tools",
+      "example": "",
+      "url": ""
+    },
+    {
+      "name": "Render",
+      "level": "Basic",
+      "category": "tools",
+      "example": "",
+      "url": ""
+    },
+    {
+      "name": "Gunicorn",
+      "level": "Basic",
+      "category": "tools",
+      "example": "",
+      "url": ""
+    }
+  ],
+  "journey": [
+    {
+      "period": "2020 - 2021",
+      "detail": "10th Grade (ICSE) - New Baldwin International School (95%)"
+    },
+    {
+      "period": "2021 - 2023",
+      "detail": "Intermediate / PUC - Whitefield Global PU College (80%)"
+    },
+    {
+      "period": "2023 - Present",
+      "detail": "B.Tech Information Science - M S Ramaiah University of Applied Sciences (CGPA: 8.2)"
+    }
+  ],
+  "contact": {
+    "phone": "+91 9110883758",
+    "location": "Bengaluru, India",
+    "linkedin": "https://www.linkedin.com/in/srivatsankith/",
+    "github": "https://github.com/Srivatsankith",
+    "email": "srivatsankith.toopurani@gmail.com"
+  }
+}

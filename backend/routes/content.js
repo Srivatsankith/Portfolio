@@ -18,6 +18,7 @@ function serializeContentItem(item) {
     description: item.description,
     sort_order: item.sort_order || 0,
     github: item.github || "",
+    certificateUrl: item.certificateUrl || "",
     skills: item.skills || []
   };
 }
@@ -39,9 +40,24 @@ router.get("/:type", async (req, res) => {
   }
 });
 
+function workExperienceFields(type, body) {
+  if (type !== "work-experience") return {};
+  const fields = { skills: body.skills };
+  if (body.certificateUrl !== undefined) {
+    const url = typeof body.certificateUrl === "string" ? body.certificateUrl.trim() : null;
+    if (url === null || url.length > 2048 || (url && (!/^https?:\/\//i.test(url) || !URL.canParse(url)))) {
+      return null;
+    }
+    fields.certificateUrl = url;
+  }
+  return fields;
+}
+
 router.post("/:type", auth, async (req, res) => {
   const { type } = req.params;
-  const { title, description, sort_order, skills } = req.body;
+  const { title, description, sort_order } = req.body;
+  const extraFields = workExperienceFields(type, req.body);
+  if (!extraFields) return res.status(400).json({ message: "Enter a valid certificate URL." });
 
   if (!isAllowedType(type)) {
     return res.status(400).json({ message: "Invalid content type." });
@@ -70,7 +86,7 @@ router.post("/:type", auth, async (req, res) => {
       title,
       description,
       sort_order: Number(sort_order) || nextOrder,
-      skills: type === "work-experience" ? skills : []
+      ...extraFields
     });
 
     res.json({ message: "Content item added", itemId: item._id.toString() });
@@ -82,7 +98,9 @@ router.post("/:type", auth, async (req, res) => {
 
 router.put("/:type/:id", auth, async (req, res) => {
   const { type, id } = req.params;
-  const { title, description, sort_order, skills } = req.body;
+  const { title, description, sort_order } = req.body;
+  const extraFields = workExperienceFields(type, req.body);
+  if (!extraFields) return res.status(400).json({ message: "Enter a valid certificate URL." });
 
   if (!isAllowedType(type)) {
     return res.status(400).json({ message: "Invalid content type." });
@@ -103,7 +121,7 @@ router.put("/:type/:id", auth, async (req, res) => {
         title,
         description,
         sort_order: Number(sort_order) || 0,
-        skills: type === "work-experience" ? skills : []
+        ...extraFields
       },
       { new: true }
     );

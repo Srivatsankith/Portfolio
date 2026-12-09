@@ -815,6 +815,43 @@ section p,
   line-height: 1.25;
 }
 
+.skill-card .skill-level {
+  display: inline-block;
+  padding: 4px 12px;
+  border: 1px solid var(--border-glow);
+  border-radius: 999px;
+  color: var(--neon-blue);
+}
+
+.skill-example {
+  margin-top: 14px;
+  text-align: left;
+  width: 100%;
+}
+
+.skill-example summary {
+  cursor: pointer;
+  color: var(--text-main);
+}
+
+.skill-example p {
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+
+#about p, .timeline-content {
+  white-space: pre-line;
+}
+
+.certificate-link {
+  display: inline-block;
+  margin-top: 12px;
+}
+
+#contact [hidden], .hero-socials [hidden] {
+  display: none;
+}
+
 .project-filters {
   display: flex;
   justify-content: center;

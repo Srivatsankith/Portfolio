@@ -19,6 +19,7 @@ app.use("/api/contact", require("./routes/contact"));
 app.use("/api/projects", require("./routes/projects"));
 app.use("/api/content", require("./routes/content"));
 app.use("/api/home", require("./routes/home"));
+app.use("/api/sections", require("./routes/sections"));
 
 app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, "../index.html"));

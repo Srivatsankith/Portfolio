@@ -36,19 +36,45 @@ navLinks.forEach((link) => {
   });
 });
 
-document.querySelectorAll(".skill-tab").forEach((tab) => {
+const skillTabs = [...document.querySelectorAll(".skill-tab")];
+skillTabs.forEach((tab, index) => {
+  const panel = document.querySelector(`[data-skill-panel="${tab.dataset.skillTab}"]`);
+  tab.id = `skill-tab-${tab.dataset.skillTab}`;
+  tab.tabIndex = index === 0 ? 0 : -1;
+  if (panel) {
+    panel.id = `skill-panel-${tab.dataset.skillTab}`;
+    panel.setAttribute("role", "tabpanel");
+    panel.setAttribute("aria-labelledby", tab.id);
+    panel.tabIndex = 0;
+    tab.setAttribute("aria-controls", panel.id);
+  }
+
   tab.addEventListener("click", () => {
     const target = tab.dataset.skillTab;
 
-    document.querySelectorAll(".skill-tab").forEach((item) => {
+    skillTabs.forEach((item) => {
       const isActive = item === tab;
       item.classList.toggle("active", isActive);
       item.setAttribute("aria-selected", String(isActive));
+      item.tabIndex = isActive ? 0 : -1;
     });
 
     document.querySelectorAll(".skill-panel").forEach((panel) => {
       panel.classList.toggle("active", panel.dataset.skillPanel === target);
     });
+  });
+  tab.addEventListener("keydown", (event) => {
+    const last = skillTabs.length - 1;
+    const destination = {
+      ArrowLeft: index === 0 ? last : index - 1,
+      ArrowRight: index === last ? 0 : index + 1,
+      Home: 0,
+      End: last
+    }[event.key];
+    if (destination === undefined) return;
+    event.preventDefault();
+    skillTabs[destination].focus();
+    skillTabs[destination].click();
   });
 });
 
@@ -198,7 +224,7 @@ const sectionMap = {
 const externalLinks = {
   github: "https://github.com/Srivatsankith",
   linkedin: "https://www.linkedin.com/in/srivatsankith/",
-  resume: "/assets/resume.pdf"
+  resume: "/api/sections/resume"
 };
 
 const topicAliases = {
@@ -619,11 +645,35 @@ function renderProfileData(profileItems) {
   }
 }
 
+function safeWebUrl(value) {
+  if (typeof value !== "string") return "";
+  const url = value.trim();
+  if (!/^https?:\/\//i.test(url) || !URL.canParse(url)) return "";
+  return new URL(url).href;
+}
+
+function escapeMarkup(value) {
+  const characters = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+  return String(value ?? "").replace(/[&<>"']/g, (character) => characters[character]);
+}
+
+function projectRepository(project) {
+  for (const value of [project.githubUrl, project.github]) {
+    if (typeof value !== "string") continue;
+    const url = value.trim();
+    const candidate = /^(?:www\.)?github\.com\//i.test(url) ? `https://${url}` : url;
+    const safe = safeWebUrl(candidate);
+    if (safe) return safe;
+  }
+  return "";
+}
+
 function renderProjects(allProjects) {
   const gridContainer = document.querySelector("#projects .project-grid");
   const filterContainer = document.querySelector("#projects .project-filters");
 
-  if (!gridContainer || !filterContainer || !allProjects) {
+  if (!gridContainer || !filterContainer) return;
+  if (!allProjects) {
     gridContainer.innerHTML = `<p class="error-message">Failed to load projects.</p>`;
     return;
   }
@@ -693,6 +743,9 @@ function renderProjects(allProjects) {
       const card = document.createElement("div");
       card.className = "card project-card";
       card.dataset.category = project.category || "";
+      const github = projectRepository(project);
+      const liveUrl = safeWebUrl(project.liveUrl);
+      const videoUrl = safeWebUrl(project.videoUrl);
 
       const techStackHtml = project.techStack?.length
         ? `<div class="tech-stack">${project.techStack.map((tech) => `<span class="tech-chip">${tech}</span>`).join("")}</div>`
@@ -710,20 +763,20 @@ function renderProjects(allProjects) {
 
       card.innerHTML = `
         <div class="project-image-wrapper">
-          ${project.image ? `<img src="${resolveMediaUrl(project.image)}" alt="${project.title}" loading="lazy">` : ""}
+          ${project.image ? `<img src="${escapeMarkup(resolveMediaUrl(project.image))}" alt="${escapeMarkup(project.title)}" loading="lazy">` : ""}
           ${project.featured ? `<div class="featured-badge">Featured</div>` : ""}
         </div>
         <div class="card-content">
-          <h3 class="project-title">${project.title}</h3>
+          <h3 class="project-title">${escapeMarkup(project.title)}</h3>
           ${project.subtitle ? `<p class="project-subtitle">${project.subtitle}</p>` : ""}
-          <p class="project-description">${project.description}</p>
+          <p class="project-description">${escapeMarkup(project.description)}</p>
           ${techStackHtml}
           ${highlightsHtml}
           ${metricsHtml}
           <div class="card-actions">
-            ${project.github ? `<a href="${project.github}" target="_blank" rel="noopener noreferrer" class="btn-icon" aria-label="GitHub">${githubLogo}</a>` : ""}
-            ${project.liveUrl ? `<a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn-text">Live Demo</a>` : ""}
-            ${project.videoUrl ? `<a href="${project.videoUrl}" target="_blank" rel="noopener noreferrer" class="btn-text">Video</a>` : ""}
+            ${github ? `<a href="${escapeMarkup(github)}" target="_blank" rel="noopener noreferrer" class="btn-icon" aria-label="GitHub repository for ${escapeMarkup(project.title)}" title="GitHub repository">${githubLogo}</a>` : ""}
+            ${liveUrl ? `<a href="${escapeMarkup(liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn-text">Live Demo</a>` : ""}
+            ${videoUrl ? `<a href="${escapeMarkup(videoUrl)}" target="_blank" rel="noopener noreferrer" class="btn-text">Video</a>` : ""}
           </div>
         </div>
       `;
@@ -853,24 +906,104 @@ function renderInternshipItems(items) {
 
   const skillsHtml = (skills) => {
     if (!skills || !skills.length) return "";
-    return `<div class="work-skills"><strong>Skills:</strong> ${skills.join(", ")}</div>`;
+    return `<div class="work-skills"><strong>Skills:</strong> ${skills.map(escapeMarkup).join(", ")}</div>`;
   };
 
   container.innerHTML = items
     .map(
-      (item) => `
+      (item) => {
+        const certificate = safeWebUrl(item.certificateUrl);
+        return `
         <details class="activity-item">
           <summary>
-            <h3>${item.title}</h3>
+            <h3>${escapeMarkup(item.title)}</h3>
           </summary>
           <div class="activity-body">
-            <p>${item.description}</p>
+            <p>${escapeMarkup(item.description)}</p>
             ${skillsHtml(item.skills)}
+            ${certificate ? `<a class="btn-text certificate-link" href="${escapeMarkup(certificate)}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">↗</span> View certificate</a>` : ""}
           </div>
         </details>
-      `
+      `;
+      }
     )
     .join("");
+}
+
+function renderEditableSkills(skills) {
+  for (const panel of document.querySelectorAll("[data-skill-panel]")) {
+    const category = skills.filter((skill) => skill.category === panel.dataset.skillPanel);
+    panel.innerHTML = category.map((skill) => {
+      const url = safeWebUrl(skill.url);
+      return `
+        <article class="skill-card">
+          <h3>${escapeMarkup(skill.name)}</h3>
+          <p class="skill-level">${escapeMarkup(skill.level)}</p>
+          ${skill.example || url ? `<details class="skill-example">
+            <summary>See how I used it</summary>
+            ${skill.example ? `<p>${escapeMarkup(skill.example)}</p>` : ""}
+            ${url ? `<a class="btn-text" href="${escapeMarkup(url)}" target="_blank" rel="noopener noreferrer">View example</a>` : ""}
+          </details>` : ""}
+        </article>`;
+    }).join("") || '<p class="info-message">No skills in this category yet.</p>';
+  }
+}
+
+function renderEditableContact(contact) {
+  const phone = document.querySelector("#contact .contact-info a[href^='tel:']");
+  phone.textContent = contact.phone;
+  phone.href = `tel:${contact.phone.replace(/[^\d+]/g, "")}`;
+  phone.parentElement.hidden = !contact.phone;
+
+  const location = document.querySelector("#contact [data-contact-location]");
+  location.textContent = contact.location ? `Location: ${contact.location}` : "";
+  location.hidden = !contact.location;
+
+  const email = document.querySelector("#contact .email-link");
+  email.href = `mailto:${contact.email}`;
+  email.hidden = !contact.email;
+
+  for (const [key, label] of [["github", "GitHub"], ["linkedin", "LinkedIn"]]) {
+    const url = safeWebUrl(contact[key]);
+    externalLinks[key] = url;
+    const entry = conversationEntries.find((item) => item.id === key);
+    entry.response = entry.spokenText = url
+      ? `His ${label} profile is available in the contact section, and I can open it for you.`
+      : `No public ${label} profile is listed.`;
+    for (const link of document.querySelectorAll(`#contact .${key}-link, .hero-socials [aria-label="${label}"]`)) {
+      link.hidden = !url;
+      if (url) link.href = url;
+      else link.removeAttribute("href");
+    }
+  }
+  const responses = {
+    email: contact.email ? `His email is ${contact.email}.` : "No public email is listed.",
+    phone: contact.phone ? `His phone number is ${contact.phone}.` : "No public phone number is listed.",
+    location: contact.location ? `He is based in ${contact.location}.` : "No public location is listed."
+  };
+  for (const [id, response] of Object.entries(responses)) {
+    const entry = conversationEntries.find((item) => item.id === id);
+    entry.response = entry.spokenText = response;
+  }
+}
+
+async function loadEditableSections() {
+  try {
+    const response = await fetch(`${API_BASE}/sections`, { cache: "no-store" });
+    if (!response.ok) throw new Error("Unable to load portfolio sections.");
+    const { about, skills, journey, contact } = await response.json();
+    document.querySelector("#about p").textContent = about.bio;
+    renderEditableSkills(skills);
+    document.querySelector("#experience .timeline").innerHTML = journey.map((item) => `
+      <li>
+        <span class="timeline-period">${escapeMarkup(item.period)}</span>
+        <span class="timeline-content">${escapeMarkup(item.detail)}</span>
+      </li>`
+    ).join("");
+    renderEditableContact(contact);
+  } catch (error) {
+    console.error("Editable section load failed:", error);
+  }
 }
 
 async function handleContactSubmit(event) {
@@ -1077,6 +1210,10 @@ function handleMiniCommand(rawText) {
     addUser(text);
 
     if (externalIntent && wantsToOpenLink(query)) {
+      if (!externalLinks[externalIntent]) {
+        addBotMessage(responseData.response, { speak: true, spokenText: responseData.spokenText });
+        return;
+      }
       addBotMessage(`Opening ${externalIntent}.`, {
         speak: true,
         spokenText: `Opening ${externalIntent}.`
@@ -1327,6 +1464,7 @@ async function loadHomepageData() {
 document.getElementById("contactForm")?.addEventListener("submit", handleContactSubmit);
 
 loadHomepageData();
+loadEditableSections();
 
 document.addEventListener("DOMContentLoaded", () => {
   // The neural background is supplied as a static image through CSS.

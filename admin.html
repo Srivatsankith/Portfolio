@@ -275,6 +275,29 @@
       display: none;
     }
 
+    .content-editor-fields {
+      border: 0;
+      margin: 0;
+      padding: 0;
+      min-width: 0;
+    }
+
+    .section-editor-row {
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 8px;
+      margin: 0 0 1rem;
+      padding: 1rem;
+      min-width: 0;
+    }
+
+    .skill-editor-group {
+      margin: 0 0 1.5rem;
+    }
+
+    .skill-editor-group h4 {
+      margin: 0 0 0.75rem;
+    }
+
     .conditional-fields.active {
       display: block;
     }
@@ -334,7 +357,7 @@
   <!-- Admin Header -->
   <header class="admin-header">
     <h1>Admin Portal</h1>
-    <p>Manage project content without editing source files</p>
+    <p>Manage your portfolio content</p>
   </header>
 
   <!-- Logout Button -->
@@ -348,6 +371,11 @@
         <label for="contentType">Section</label>
         <select id="contentType" name="contentType">
           <option value="profile">Profile</option>
+          <option value="about">About Me</option>
+          <option value="skills">Skills</option>
+          <option value="journey">My Journey</option>
+          <option value="contact">Contact</option>
+          <option value="resume">Resume</option>
           <option value="project">Projects</option>
           <option value="hackathon">Hackathons</option>
           <option value="activity">Activities</option>
@@ -355,6 +383,7 @@
         </select>
       </div>
 
+      <fieldset id="standardContentFields" class="content-editor-fields">
       <div class="form-field">
         <label for="contentTitle">Title</label>
         <input type="text" id="contentTitle" name="contentTitle" placeholder="Item title" required />
@@ -434,7 +463,15 @@
       <div id="workExperienceFields" class="conditional-fields">
         <label for="contentSkills">Skills Learned (comma-separated)</label>
         <input type="text" id="contentSkills" name="contentSkills" placeholder="Python, Scikit-learn, Teamwork" />
+        <div class="form-field">
+          <label for="contentCertificateUrl">Certificate URL (optional)</label>
+          <input type="url" id="contentCertificateUrl" placeholder="https://..." />
+        </div>
       </div>
+      </fieldset>
+
+      <div id="sectionEditor" hidden></div>
+      <p id="contentStatus" role="status"></p>
 
       <div class="form-actions">
         <button type="submit" class="btn primary">Save Item</button>
