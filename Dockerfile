@@ -1,23 +1,14 @@
-# Use an official Node.js runtime as a parent image.
-# Using a long-term support (LTS) version is recommended.
 FROM node:22-slim
-
-# Set the working directory in the container.
-WORKDIR /usr/src/app
-
-# Copy the backend's package files first to leverage Docker layer caching.
-COPY backend/package*.json ./
-
-# Install application dependencies.
-RUN npm install --only=production
-
-# Copy the rest of your application's source code.
-# The backend folder will be copied into the current directory.
-COPY . .
-
-# The service in the container will listen on the port defined by the
-# PORT environment variable. Cloud Run automatically provides this.
+WORKDIR /app/backend
+ENV NODE_ENV=production
+COPY backend/package.json backend/package-lock.json ./
+RUN npm ci --omit=dev --no-audit --no-fund && npm cache clean --force
+COPY backend/db.js backend/server.js backend/defaults.json backend/section-defaults.json ./
+COPY backend/middleware/ ./middleware/
+COPY backend/models/ ./models/
+COPY backend/routes/ ./routes/
+COPY index.html.html /app/
+COPY assets/resume.pdf /app/assets/resume.pdf
+USER node
 EXPOSE 8080
-
-# Define the command to run your app from the backend sub-directory.
-CMD [ "node", "backend/server.js" ]
+CMD ["node", "server.js"]

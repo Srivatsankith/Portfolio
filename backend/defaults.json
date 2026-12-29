@@ -1,0 +1,354 @@
+{
+  "profile": {
+    "name": "T Ramnarayan Srivatsankith",
+    "subtitle": "Web Developer & AI Engineer",
+    "bio": "B.Tech student in Information Science and Engineering at M. S. Ramaiah University of Applied Sciences (MSRUAS), Bengaluru (CGPA 8.25/10, Class of 2027). Hands-on experience in Python, Java, C/C++, DSA, Flask, REST APIs, MySQL, MongoDB, computer vision, NLP, and ML systems.",
+    "phone": "9110883758",
+    "email": "srivatsankith.toopurani@gmail.com",
+    "location": "Bengaluru, India",
+    "portfolio": "https://tinyurl.com/Portfolio-srivatsankith",
+    "github": "https://github.com/Srivatsankith",
+    "linkedin": "https://www.linkedin.com/in/srivatsankith/",
+    "instagram": "https://www.instagram.com/ankith_t_/"
+  },
+  "skills": [
+    {
+      "category": "Programming Languages",
+      "items": [
+        "Python",
+        "Java",
+        "C",
+        "C++"
+      ]
+    },
+    {
+      "category": "Databases",
+      "items": [
+        "MySQL",
+        "MongoDB"
+      ]
+    },
+    {
+      "category": "Backend Development",
+      "items": [
+        "Flask",
+        "REST APIs"
+      ]
+    },
+    {
+      "category": "Web Technologies",
+      "items": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ]
+    },
+    {
+      "category": "AI & Machine Learning",
+      "items": [
+        "TensorFlow",
+        "Scikit-learn",
+        "Neural Networks",
+        "NLP",
+        "Computer Vision"
+      ]
+    },
+    {
+      "category": "Tools & Libraries",
+      "items": [
+        "GitHub",
+        "OpenCV",
+        "MediaPipe",
+        "Streamlit"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "chitti",
+      "title": "CHITTI-Voice-Assistant-AI",
+      "banner": "orb",
+      "tech": [
+        "Python",
+        "Eel",
+        "Pyttsx3",
+        "Speech Recognition",
+        "Google Gemini API",
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "summary": "Desktop and web voice assistant combining natural language speech recognition, Google Gemini API reasoning, and text-to-speech control.",
+      "bullets": [
+        "Built a Python voice assistant processing natural language commands and generating contextual responses.",
+        "Integrated Google Gemini API for multi-turn conversational query handling.",
+        "Implemented speech recognition, Pyttsx3 text-to-speech, and desktop web UI via Eel."
+      ],
+      "repo": "https://github.com/Srivatsankith",
+      "photos": []
+    },
+    {
+      "id": "asl",
+      "title": "Sign Language Detection System",
+      "banner": "vision",
+      "tech": [
+        "Python",
+        "OpenCV",
+        "MediaPipe",
+        "Scikit-learn",
+        "Machine Learning"
+      ],
+      "summary": "Real-time computer vision system recognizing American Sign Language (ASL) gestures using hand landmarks and Random Forest classification.",
+      "bullets": [
+        "Captured and processed live frames using OpenCV and MediaPipe landmark extraction.",
+        "Trained a Scikit-learn Random Forest classifier for low-latency gesture prediction.",
+        "Structured end-to-end dataset capture, preprocessing, training, and live inference."
+      ],
+      "repo": "https://github.com/Srivatsankith",
+      "photos": []
+    },
+    {
+      "id": "medgraphx",
+      "title": "MedGraphX - AI-Powered Medical Assistant",
+      "banner": "graph",
+      "tech": [
+        "Python",
+        "Flask",
+        "Streamlit",
+        "NetworkX",
+        "MySQL",
+        "Scikit-learn"
+      ],
+      "summary": "AI-powered healthcare application modeling food-drug interaction relationships using knowledge graphs, NLP, and interactive visual analytics.",
+      "bullets": [
+        "Modeled entity relationships for food-drug interactions with NetworkX knowledge graphs.",
+        "Integrated Flask APIs, MySQL persistence, and Scikit-learn ML pipelines.",
+        "Delivered clear interactive insight views via Streamlit."
+      ],
+      "repo": "https://github.com/Srivatsankith",
+      "photos": []
+    },
+    {
+      "id": "dynamiq",
+      "title": "DynamiQ - Adaptive Job Scheduling System",
+      "banner": "sched",
+      "tech": [
+        "Python",
+        "Google OR-Tools CP-SAT",
+        "FastAPI",
+        "React.js"
+      ],
+      "summary": "Constraint-based assembly job scheduling and resource optimization system built during the internship at LEOS, ISRO.",
+      "bullets": [
+        "Formulated assembly job scheduling and operator skill constraints in Google OR-Tools CP-SAT.",
+        "Optimized task sequencing, prioritization, and resource allocation under duration limits.",
+        "Paired FastAPI backend endpoints with a clean React.js schedule interface."
+      ],
+      "repo": "https://github.com/Srivatsankith",
+      "photos": []
+    }
+  ],
+  "internships": [
+    {
+      "id": "isro",
+      "org": "Laboratory for Electro-Optics Systems (LEOS), ISRO",
+      "role": "Intern",
+      "duration": "Oct – Nov 2026 | Bengaluru",
+      "bullets": [
+        "Learned Google OR-Tools CP-SAT for assembly job scheduling and resource optimization.",
+        "Explored task prioritization, sequencing, and resource allocation techniques.",
+        "Studied scheduling constraints involving durations, resources, and operator skills."
+      ],
+      "photos": []
+    },
+    {
+      "id": "ibm",
+      "org": "IBM SkillsBuild",
+      "role": "Trainee",
+      "duration": "Training Program",
+      "bullets": [
+        "Completed training focused on emerging technologies, AI fundamentals, and career readiness.",
+        "Developed knowledge of digital tools, analytical thinking, and professional problem-solving.",
+        "Strengthened communication and collaboration through structured learning activities."
+      ],
+      "photos": []
+    },
+    {
+      "id": "infosys",
+      "org": "Infosys Springboard",
+      "role": "Virtual Internship",
+      "duration": "Virtual Internship",
+      "bullets": [
+        "Completed learning activities related to artificial intelligence and machine learning.",
+        "Contributed to the MedGraphX project focused on food-drug interaction analysis."
+      ],
+      "photos": []
+    }
+  ],
+  "credentials": [
+    {
+      "id": "c1",
+      "title": "Generative AI for Software Developers Specialization",
+      "issuer": "IBM & SkillUp (Coursera)",
+      "category": "Certifications",
+      "date": "Dec 2026",
+      "note": "Credential ID: V685TILUCXPR",
+      "img": ""
+    },
+    {
+      "id": "c2",
+      "title": "Introduction to Large Language Models",
+      "issuer": "NPTEL — IIT Madras",
+      "category": "Certifications",
+      "date": "Jul – Oct 2026",
+      "note": "Roll: NPTEL26CS171S852105187 | Score: 52%",
+      "img": ""
+    },
+    {
+      "id": "c3",
+      "title": "Ethical Hacking",
+      "issuer": "NPTEL",
+      "category": "Certifications",
+      "date": "Oct 2026",
+      "note": "Verified Course Completion",
+      "img": ""
+    },
+    {
+      "id": "c4",
+      "title": "Advanced Wireless Hacking",
+      "issuer": "Infosys Springboard",
+      "category": "Certifications",
+      "date": "2026",
+      "note": "Verified Certification",
+      "img": ""
+    },
+    {
+      "id": "c5",
+      "title": "AI/ML Virtual Internship Certificate",
+      "issuer": "Infosys Springboard",
+      "category": "Certifications",
+      "date": "2026",
+      "note": "MedGraphX Project Contributor",
+      "img": ""
+    },
+    {
+      "id": "c6",
+      "title": "ISRO LEOS Internship Certificate",
+      "issuer": "LEOS, ISRO",
+      "category": "Certifications",
+      "date": "Dec 2026",
+      "note": "OR-Tools CP-SAT Scheduling",
+      "img": ""
+    },
+    {
+      "id": "e1",
+      "title": "SAP Inside Track Q1 2026",
+      "issuer": "Bengaluru",
+      "category": "Events",
+      "date": "Feb 2026",
+      "note": "Community Tech Conference",
+      "img": ""
+    },
+    {
+      "id": "e2",
+      "title": "UI5con 2026",
+      "issuer": "Bengaluru",
+      "category": "Events",
+      "date": "Feb 2026",
+      "note": "UI & Web Engineering Event",
+      "img": ""
+    },
+    {
+      "id": "e3",
+      "title": "Futurise 2025",
+      "issuer": "RUAS",
+      "category": "Events",
+      "date": "Nov 2025",
+      "note": "University Tech Summit",
+      "img": ""
+    },
+    {
+      "id": "e4",
+      "title": "Bengaluru Tech Summit 2025",
+      "issuer": "Bengaluru",
+      "category": "Events",
+      "date": "Nov 2025",
+      "note": "Flagship Tech Event",
+      "img": ""
+    },
+    {
+      "id": "e5",
+      "title": "IIC Regional Meet 2025 — Head Student Coordinator Certificate",
+      "issuer": "RUAS",
+      "category": "Events",
+      "date": "2025",
+      "note": "Jury Cell Coordination",
+      "img": ""
+    },
+    {
+      "id": "h1",
+      "title": "HACK IITK 2026",
+      "issuer": "Team Runtime Ninjas",
+      "category": "Hackathons",
+      "date": "2026",
+      "note": "National Hackathon Participant",
+      "img": ""
+    },
+    {
+      "id": "h2",
+      "title": "Ramaiah Ideathon 2.0",
+      "issuer": "MSRUAS",
+      "category": "Hackathons",
+      "date": "Nov 2025",
+      "note": "Ideation & Prototyping",
+      "img": ""
+    },
+    {
+      "id": "h3",
+      "title": "PEC HACKS 4.0",
+      "issuer": "National Hackathon",
+      "category": "Hackathons",
+      "date": "2026",
+      "note": "Hackathon Participant",
+      "img": ""
+    }
+  ],
+  "leadership": [
+    {
+      "role": "Committee Member",
+      "org": "Cynergy Coding Club",
+      "desc": "Helped organise coding sessions and LeetCode practice workshops to encourage programming and problem-solving skills among students."
+    },
+    {
+      "role": "Event Coordinator",
+      "org": "National Techfest (RUAS)",
+      "desc": "Supported event coordination and hackathon activities, contributing to planning and participant management."
+    },
+    {
+      "role": "Head Student Coordinator",
+      "org": "Jury Cell, IIC Regional Meet 2025",
+      "desc": "Coordinated with panel coordinators and jury members to support event operations and communication."
+    }
+  ],
+  "education": [
+    {
+      "degree": "B.Tech - Information Science and Engineering",
+      "inst": "M. S. Ramaiah University of Applied Sciences, Bengaluru",
+      "year": "Expected Graduation: 2027",
+      "score": "CGPA: 8.25/10"
+    },
+    {
+      "degree": "Class XII - Higher Secondary Education",
+      "inst": "Whitefield Global PU College",
+      "year": "2023",
+      "score": "Percentage: 75%"
+    },
+    {
+      "degree": "Class X - ICSE",
+      "inst": "New Baldwin International School",
+      "year": "2021",
+      "score": "Percentage: 90%"
+    }
+  ],
+  "portrait": ""
+}

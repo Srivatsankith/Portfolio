@@ -7,6 +7,9 @@ const transporter = nodemailer.createTransport({
   host: process.env.SMTP_HOST,
   port: Number(process.env.SMTP_PORT) || 587,
   secure: process.env.SMTP_SECURE === "true",
+  connectionTimeout: 8000,
+  greetingTimeout: 8000,
+  socketTimeout: 12000,
   auth: {
     user: process.env.SMTP_USER,
     pass: process.env.SMTP_PASS
@@ -16,7 +19,10 @@ const transporter = nodemailer.createTransport({
 router.post("/", async (req, res) => {
   const { name, email, phone, message } = req.body;
 
-  if (!name || !email || !message) {
+  if (![name,email,message].every(v => typeof v === 'string' && v.trim()) ||
+      name.length > 120 || /[\r\n]/.test(name) || email.length > 254 ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || message.length > 6000 ||
+      (phone !== undefined && typeof phone !== 'string')) {
     return res.status(400).json({ message: "Name, email, and message are required." });
   }
 
@@ -25,23 +31,25 @@ router.post("/", async (req, res) => {
     to: process.env.CONTACT_TO_EMAIL,
     subject: `New contact message from ${name}`,
     text: `Name: ${name}\nEmail: ${email}\nPhone: ${phone || "N/A"}\n\nMessage:\n${message}`,
-    html: `<p><strong>Name:</strong> ${name}</p><p><strong>Email:</strong> ${email}</p><p><strong>Phone:</strong> ${phone || "N/A"}</p><p><strong>Message:</strong></p><p>${message.replace(/\n/g, "<br />")}</p>`
+    replyTo: email
   };
 
   try {
     await Contact.create({ name, email, phone: phone || "", message });
   } catch (err) {
-    console.error("Contact insert failed:", err);
+    console.error("Contact insert failed:", err.name);
     return res.status(500).json({ message: "Database error" });
   }
 
-  try {
-    await transporter.sendMail(mailOptions);
-    res.json({ message: "Message sent successfully" });
-  } catch (mailErr) {
-    console.error("Email send failed:", mailErr);
-    res.status(500).json({ message: "Unable to send email at this time." });
+  // Cloud Run can suspend CPU after the HTTP response. Finish SMTP first.
+  if (process.env.SMTP_HOST && process.env.CONTACT_TO_EMAIL) {
+    try {
+      await transporter.sendMail(mailOptions);
+    } catch (error) {
+      console.error("Notification failed:", error.code);
+    }
   }
+  res.status(201).json({message:"Message received"});
 });
 
 module.exports = router;

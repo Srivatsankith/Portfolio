@@ -1,11 +1,9 @@
-const path = require("path");
 const express = require("express");
 const mongoose = require("mongoose");
 const auth = require("../middleware/authMiddleware");
 const defaults = require("../section-defaults.json");
 
 const router = express.Router();
-const maxPdfBytes = 5 * 1024 * 1024;
 const categories = new Set(["languages", "libraries", "databases", "tools"]);
 const sections = () => mongoose.connection.collection("portfolioSections");
 
@@ -76,37 +74,6 @@ router.get("/", async (req, res, next) => {
   }
 });
 
-router.get("/resume", async (req, res, next) => {
-  try {
-    const resume = await sections().findOne({ _id: "resume" });
-    res.set({
-      "Cache-Control": "no-cache",
-      "Content-Disposition": 'inline; filename="resume.pdf"',
-      "X-Content-Type-Options": "nosniff"
-    });
-    if (!resume) {
-      return res.sendFile(path.join(__dirname, "../../assets/resume.pdf"));
-    }
-    res.type("pdf").send(Buffer.isBuffer(resume.value) ? resume.value : resume.value.value());
-  } catch (error) {
-    next(error);
-  }
-});
-
-router.put("/resume", auth, express.raw({ type: "application/pdf", limit: maxPdfBytes }), async (req, res, next) => {
-  const pdf = req.body;
-  if (!Buffer.isBuffer(pdf) || pdf.subarray(0, 5).toString() !== "%PDF-" ||
-      !pdf.subarray(-1024).includes("%%EOF")) {
-    return res.status(400).json({ message: "Choose a valid PDF file." });
-  }
-  try {
-    await sections().updateOne({ _id: "resume" }, { $set: { value: pdf } }, { upsert: true });
-    res.json({ message: "Resume updated." });
-  } catch (error) {
-    next(error);
-  }
-});
-
 router.put("/:section", auth, async (req, res, next) => {
   const { section } = req.params;
   if (!Object.hasOwn(validate, section)) {
@@ -128,7 +95,7 @@ router.put("/:section", auth, async (req, res, next) => {
 
 router.use((error, req, res, next) => {
   if (error.status === 413) {
-    return res.status(413).json({ message: "The resume must be 5 MB or smaller." });
+    return res.status(413).json({ message: "Section data must be 5 MB or smaller." });
   }
   console.error("Portfolio section request failed:", error.message);
   res.status(500).json({ message: "Unable to complete the section request." });

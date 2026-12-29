@@ -1,0 +1,12 @@
+.gcloudignore
+.git
+.gitignore
+.legacy/
+node.exe
+node_modules/
+backend/node_modules/
+.env*
+backend/.env*
+uploads/
+backend/uploads/
+*.log

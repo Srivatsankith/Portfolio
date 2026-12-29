@@ -20,3 +20,6 @@ Thumbs.db
 # IDE-specific
 .vscode/
 .idea/
+.legacy/
+node.exe
+check.cjs

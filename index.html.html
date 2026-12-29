@@ -1,0 +1,1828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>T Ramnarayan Srivatsankith — Noir Edition Portfolio</title>
+  <meta name="description" content="T Ramnarayan Srivatsankith — Web Developer & AI Engineer. Strictly achromatic Noir Edition portfolio." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Orbitron:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       NOIR EDITION — STRICTLY ACHROMATIC DESIGN SYSTEM (PURE CUSTOM CSS)
+       Zero Tailwind CDN. Zero transform/filter/perspective on html or body.
+       ===================================================================== */
+    :root {
+      --bg: #040405;
+      --surface: #0C0C0E;
+      --elevated: #141418;
+      --border: rgba(255, 255, 255, 0.11);
+      --border-hi: rgba(255, 255, 255, 0.28);
+      --text: #F5F5F7;
+      --muted: #A1A1AA;
+      --subtle: #71717A;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --font-orb: 'Orbitron', 'Plus Jakarta Sans', sans-serif;
+      --max-w: 1160px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      color-scheme: dark;
+    }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-image:
+        radial-gradient(ellipse 80% 42% at 50% -10%, rgba(255, 255, 255, 0.06), transparent 70%),
+        radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 36px 36px;
+    }
+
+    h1, h2, h3, h4 { margin: 0; color: var(--text); letter-spacing: -0.028em; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font-family: inherit; }
+    .mono { font-family: var(--font-mono); }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #040405; }
+    ::-webkit-scrollbar-thumb { background: #27272A; border-radius: 999px; border: 2px solid #040405; }
+    ::-webkit-scrollbar-thumb:hover { background: #52525B; }
+
+    .container { width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+
+    /* Shared Noir Card */
+    .card {
+      position: relative;
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 18px 42px -26px rgba(0, 0, 0, 0.92);
+      overflow: hidden;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .card:hover { border-color: var(--border-hi); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+    .btn-primary { background: #FFFFFF; color: #040405; }
+    .btn-primary:hover { background: #E4E4E7; transform: translateY(-1px); }
+    .btn-secondary { background: rgba(255, 255, 255, 0.05); color: #FFFFFF; border-color: var(--border-hi); }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.12); border-color: #FFFFFF; }
+    .btn-ghost { background: transparent; color: var(--muted); border-color: var(--border); }
+    .btn-ghost:hover { color: #FFFFFF; border-color: var(--border-hi); background: rgba(255, 255, 255, 0.05); }
+    .btn-sm { padding: 8px 15px; font-size: 12.2px; }
+    .btn-xs { padding: 5px 11px; font-size: 11px; }
+
+    .icon-btn {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--muted);
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; flex-shrink: 0;
+      transition: all 0.18s ease;
+    }
+    .icon-btn:hover { color: #FFFFFF; border-color: var(--border-hi); background: rgba(255, 255, 255, 0.09); }
+
+    .tag {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+      padding: 4px 10px; border-radius: 6px;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border); color: var(--muted);
+    }
+    .tag-bright { background: rgba(255, 255, 255, 0.1); border-color: var(--border-hi); color: #FFFFFF; }
+
+    /* Sections — always visible at opacity: 1 */
+    section.section {
+      padding: 76px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      opacity: 1;
+      visibility: visible;
+    }
+    .section-head { margin-bottom: 32px; }
+    .section-kicker {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--subtle); margin-bottom: 8px;
+    }
+    .section-kicker::before { content: ''; width: 22px; height: 1px; background: rgba(255, 255, 255, 0.3); }
+    .section-title { font-size: clamp(1.7rem, 3vw, 2.25rem); font-weight: 700; line-height: 1.16; }
+    .section-sub { margin: 8px 0 0; color: var(--subtle); font-size: 14.5px; max-width: 680px; }
+
+    /* 1. Floating Centered Pill Navbar */
+    .navbar-pill {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      width: min(920px, calc(100vw - 24px));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 10px 6px 8px;
+      border-radius: 999px;
+      background: rgba(12, 12, 14, 0.86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 18px 40px -18px rgba(0, 0, 0, 0.96);
+    }
+    .tr-brand {
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 1px solid var(--border-hi); background: #040405; color: #FFFFFF;
+      font-weight: 800; font-size: 13px; letter-spacing: -0.02em;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .nav-links { display: flex; align-items: center; justify-content: center; gap: 2px; flex: 1; min-width: 0; }
+    .nav-links a, .nav-links button.nav-btn {
+      background: transparent; border: none; font-size: 12.6px; font-weight: 500; color: var(--subtle);
+      padding: 7px 11px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+      transition: color 0.18s ease, background-color 0.18s ease;
+    }
+    .nav-links a:hover, .nav-links a.active, .nav-links button.nav-btn:hover {
+      color: #FFFFFF; background: rgba(255, 255, 255, 0.1);
+    }
+    .mob-menu-btn {
+      display: none; width: 36px; height: 36px; border-radius: 50%;
+      border: 1px solid var(--border-hi); background: transparent; color: #FFFFFF;
+      align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
+    }
+    .mob-drawer {
+      position: fixed; top: 76px; left: 12px; right: 12px; z-index: 99;
+      background: rgba(12, 12, 14, 0.97); backdrop-filter: blur(20px);
+      border: 1px solid var(--border-hi); border-radius: 18px; padding: 10px;
+      display: none; flex-direction: column; gap: 4px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.96);
+    }
+    .mob-drawer.open { display: flex; }
+    .mob-drawer a, .mob-drawer button {
+      width: 100%; text-align: left; background: transparent; border: none;
+      padding: 11px 14px; border-radius: 10px; font-size: 14px; font-weight: 500;
+      color: var(--muted); cursor: pointer;
+    }
+    .mob-drawer a:hover, .mob-drawer button:hover { background: rgba(255, 255, 255, 0.08); color: #FFFFFF; }
+    @media (max-width: 780px) {
+      .nav-links { display: none; }
+      .mob-menu-btn { display: inline-flex; }
+    }
+
+    /* 2. Hero Section */
+    .hero { position: relative; overflow: hidden; padding: 118px 0 80px; opacity: 1; }
+    #neuralCanvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; opacity: 0.42; }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.26fr 0.74fr; gap: 48px; align-items: center; }
+    @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; gap: 36px; } .hero { padding: 104px 0 64px; } }
+    .hero-h1 {
+      font-size: clamp(2.3rem, 4.8vw, 3.8rem); font-weight: 800; line-height: 1.06; letter-spacing: -0.04em; margin-bottom: 12px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #E4E4E7 68%, #9A9AA3 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero-subtitle { font-family: var(--font-mono); font-size: 14.5px; color: var(--muted); margin: 0 0 18px; letter-spacing: 0.02em; }
+    .hero-bio { font-size: 15.2px; color: var(--muted); max-width: 600px; margin: 0 0 12px; line-height: 1.72; }
+    .hero-chitti-hint {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px;
+      max-width: 100%; margin-top: 16px; padding: 12px 16px;
+      background: var(--surface); border: 1px solid var(--border-hi); border-radius: 4px 16px 16px 16px;
+      font: inherit; font-size: 13px; color: var(--muted); text-align: left; cursor: pointer;
+    }
+    .hero-chitti-hint strong { color: #fff; white-space: nowrap; }
+    .hero-chitti-hint:hover { border-color: #fff; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 22px; }
+    .hero-socials { display: flex; align-items: center; gap: 10px; }
+
+    /* Portrait Bezel (NO tech pills below) */
+    .portrait-wrap { display: flex; justify-content: center; }
+    .portrait-bezel {
+      width: 100%; max-width: 332px; padding: 10px; border-radius: 22px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.04) 48%, rgba(255, 255, 255, 0.16) 100%);
+      box-shadow: 0 30px 70px -24px rgba(0, 0, 0, 0.96);
+    }
+    .portrait-inner {
+      position: relative; width: 100%; aspect-ratio: 4 / 5; border-radius: 14px; overflow: hidden;
+      background: radial-gradient(circle at 50% 30%, #1E1E24 0%, #09090B 80%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .portrait-inner img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: none; }
+    .portrait-placeholder { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+    .portrait-controls {
+      position: absolute; left: 0; right: 0; bottom: 0; padding: 14px;
+      background: linear-gradient(to top, rgba(4, 4, 5, 0.92), transparent);
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+
+    /* 3. Skills Matrix */
+    .skills-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    @media (max-width: 760px) { .skills-grid { grid-template-columns: 1fr; } }
+    .skill-group { padding: 22px 24px; }
+    .skill-group h3 { font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--subtle); margin-bottom: 14px; }
+    .skill-chips { display: flex; flex-wrap: wrap; gap: 9px; }
+    .skill-chip {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 6px 12px 6px 7px; border-radius: 10px;
+      border: 1px solid var(--border); background: rgba(255, 255, 255, 0.03);
+      font-size: 13px; font-weight: 500; color: var(--muted); transition: all 0.18s ease;
+    }
+    .skill-chip:hover { border-color: var(--border-hi); background: rgba(255, 255, 255, 0.08); color: #FFFFFF; }
+    .skill-icon {
+      width: 26px; height: 26px; border-radius: 7px; background: #1A1A1F;
+      border: 1px solid rgba(255, 255, 255, 0.12); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; color: #FFFFFF;
+    }
+    .skill-icon svg { width: 16px; height: 16px; display: block; }
+
+    /* 4. Projects (2x2 Grid) */
+    .projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    @media (max-width: 780px) { .projects-grid { grid-template-columns: 1fr; } }
+    .project-card { display: flex; flex-direction: column; cursor: pointer; }
+    .project-card:hover { transform: translateY(-2px); }
+    .project-banner {
+      height: 172px; background: radial-gradient(circle at 50% 50%, #17171C 0%, #070709 100%);
+      border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;
+    }
+    .project-banner svg { width: 100%; height: 100%; display: block; }
+    .project-idx {
+      position: absolute; top: 12px; left: 14px; font-family: var(--font-mono); font-size: 11px; color: var(--muted);
+      padding: 2px 8px; border-radius: 5px; border: 1px solid var(--border); background: rgba(4, 4, 5, 0.78); z-index: 2;
+    }
+    .project-body { padding: 22px 24px 18px; flex: 1; display: flex; flex-direction: column; gap: 10px; }
+    .project-body h3 { font-size: 18.5px; font-weight: 700; line-height: 1.25; }
+    .project-body p { margin: 0; font-size: 13.6px; color: var(--subtle); line-height: 1.6; }
+    .project-tech { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+    .project-foot {
+      padding: 13px 24px; border-top: 1px solid var(--border); background: rgba(255, 255, 255, 0.015);
+      display: flex; align-items: center; justify-content: space-between; font-family: var(--font-mono); font-size: 11.5px; color: var(--muted);
+    }
+
+    /* 5. Internships Timeline */
+    .timeline { position: relative; padding-left: 28px; display: flex; flex-direction: column; gap: 20px; }
+    .timeline::before { content: ''; position: absolute; left: 5px; top: 18px; bottom: 18px; width: 1px; background: rgba(255, 255, 255, 0.16); }
+    .tl-item { position: relative; }
+    .tl-dot { position: absolute; left: -28px; top: 24px; width: 11px; height: 11px; border-radius: 50%; background: #FFFFFF; border: 2px solid #040405; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.5); }
+    .exp-card { padding: 22px 24px; }
+    .exp-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 16px; margin-bottom: 12px; }
+    .exp-top h3 { font-size: 18px; font-weight: 700; }
+    .exp-role { font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .exp-period { font-family: var(--font-mono); font-size: 11.5px; color: var(--subtle); }
+    .bullets { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+    .bullets li { position: relative; padding-left: 16px; font-size: 13.8px; color: var(--muted); }
+    .bullets li::before { content: '▹'; position: absolute; left: 0; top: 0; color: #FFFFFF; }
+
+    /* 6. Credentials & Papers */
+    .filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 24px; }
+    .filter-pill {
+      padding: 7px 16px; border-radius: 999px; border: 1px solid var(--border);
+      background: transparent; color: var(--subtle); font-size: 12.5px; font-weight: 500; cursor: pointer; transition: all 0.18s ease;
+    }
+    .filter-pill:hover { color: #FFFFFF; border-color: var(--border-hi); }
+    .filter-pill.active { background: #FFFFFF; color: #040405; border-color: #FFFFFF; font-weight: 600; }
+    .creds-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    @media (max-width: 1020px) { .creds-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { .creds-grid { grid-template-columns: 1fr; } }
+    .cred-card { display: flex; flex-direction: column; cursor: pointer; }
+    .cred-card:hover { transform: translateY(-2px); }
+    .proof-frame {
+      aspect-ratio: 16 / 10; background: linear-gradient(145deg, #17171D 0%, #070709 100%);
+      border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .proof-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .proof-seal { display: flex; flex-direction: column; align-items: center; gap: 7px; text-align: center; padding: 16px; color: var(--subtle); }
+    .cred-body { padding: 16px 18px 18px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+    .cred-body h3 { font-size: 15px; font-weight: 600; line-height: 1.35; }
+    .cred-issuer { font-size: 12.5px; color: var(--subtle); }
+    .cred-foot { margin-top: auto; padding-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .empty-papers { grid-column: 1 / -1; padding: 44px 24px; text-align: center; }
+
+    /* 7. Leadership & 8. Education */
+    .lead-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    @media (max-width: 820px) { .lead-grid { grid-template-columns: 1fr; } }
+    .lead-card { padding: 22px; display: flex; flex-direction: column; gap: 10px; }
+    .lead-card h3 { font-size: 16.5px; font-weight: 700; line-height: 1.32; }
+    .lead-card p { margin: 0; font-size: 13.5px; color: var(--subtle); line-height: 1.56; }
+    .edu-list { display: flex; flex-direction: column; gap: 12px; }
+    .edu-card { padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .edu-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 3px; }
+    .edu-card p { margin: 0; font-size: 13.5px; color: var(--subtle); }
+
+    /* 9. Contact & Footer */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 20px; }
+    @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
+    .contact-panel { padding: 26px; }
+    .contact-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .contact-row:last-of-type { border-bottom: none; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--subtle); margin-bottom: 5px; }
+    .field input, .field textarea, .field select {
+      width: 100%; padding: 10px 13px; border-radius: 8px; border: 1px solid var(--border-hi);
+      background: #060608; color: #FFFFFF; font-size: 13.5px; outline: none; transition: border-color 0.18s ease;
+    }
+    .field input:focus, .field textarea:focus, .field select:focus { border-color: #FFFFFF; }
+    .pw-wrap { position: relative; display: flex; align-items: center; }
+    .pw-wrap input { padding-right: 42px; }
+    .pw-eye {
+      position: absolute; right: 6px; width: 30px; height: 30px; border-radius: 6px; border: none;
+      background: transparent; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; opacity: 0.8;
+    }
+    .pw-eye:hover { opacity: 1; background: rgba(255, 255, 255, 0.1); }
+
+    footer { border-top: 1px solid var(--border); padding: 30px 0 46px; color: var(--subtle); font-size: 13px; }
+    footer { overflow: hidden; }
+    #footerCopy {
+      display: block; width: max-content; white-space: nowrap;
+      animation: copyrightScroll 22s linear -11s infinite;
+    }
+    @keyframes copyrightScroll {
+      from { transform: translateX(100vw); }
+      to { transform: translateX(-100%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #footerCopy { animation: none; width: auto; white-space: normal; text-align: center; }
+    }
+
+    /* Overlays & Modals */
+    .overlay {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      display: none; padding: 16px; overflow-y: auto;
+    }
+    .overlay.open { display: flex; }
+    #caseStudyDrawer { z-index: 9600; }
+    #lightboxModal { z-index: 9700; }
+    #adminLoginModal { z-index: 9800; }
+    #adminStudio { z-index: 9850; }
+
+    .drawer-panel {
+      width: 100%; max-width: 580px; min-height: 100%; margin: -16px -16px -16px auto;
+      background: var(--elevated); border-left: 1px solid var(--border-hi); padding: 28px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: -20px 0 60px rgba(0, 0, 0, 0.94);
+    }
+    .modal-box {
+      width: 100%; max-width: 780px; margin: auto; background: var(--elevated);
+      border: 1px solid var(--border-hi); border-radius: 18px; padding: 22px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 30px 80px rgba(0, 0, 0, 0.95);
+    }
+    .lightbox-visual {
+      width: 100%; max-height: 60vh; border-radius: 10px; border: 1px solid var(--border);
+      background: #070709; display: flex; align-items: center; justify-content: center; overflow: hidden; margin: 14px 0;
+    }
+    .lightbox-visual img { max-width: 100%; max-height: 60vh; display: block; object-fit: contain; }
+
+
+    /* =====================================================================
+       CRITICAL: TOP-LEVEL CHITTI FLOATING LAUNCHER (100% VISIBLE)
+       ===================================================================== */
+    .chitti-launcher {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 9500;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .chitti-launcher.chatting #chitti-bubble { display: none; }
+    @media (max-width: 640px) {
+      .chitti-launcher { right: 16px; bottom: 16px; }
+    }
+
+    .chitti-thought-bubble {
+      position: absolute;
+      right: calc(100% - 18px);
+      top: 0;
+      z-index: 1;
+      background: #141418;
+      color: #F5F5F7;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      cursor: pointer;
+      animation: thoughtFloat 3.2s ease-in-out infinite;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+    .chitti-thought-bubble:hover { border-color: #FFFFFF; background: #1C1C22; }
+    @keyframes thoughtFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .chitti-btn {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, #2E2E35 0%, #121216 64%, #050506 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.92), 0 0 24px rgba(255, 255, 255, 0.12), inset 0 1px 2px rgba(255, 255, 255, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      cursor: pointer;
+      position: relative;
+      overflow: visible;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .chitti-btn::after {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      pointer-events: none;
+      animation: chittiRingPulse 2.8s ease-in-out infinite;
+    }
+    @keyframes chittiRingPulse {
+      0%, 100% { transform: scale(1); opacity: 0.45; }
+      50% { transform: scale(1.07); opacity: 0.12; }
+    }
+    .chitti-btn:hover { transform: scale(1.05); border-color: #FFFFFF; }
+    .chitti-btn svg { display: block; width: 56px; height: 56px; flex-shrink: 0; }
+    @media (max-width: 640px) {
+      .chitti-btn { width: 70px; height: 70px; }
+      .chitti-btn svg { width: 48px; height: 48px; }
+    }
+
+    /* =====================================================================
+       CHITTI floating chat
+       ===================================================================== */
+    #chitti-drawer {
+      position: fixed;
+      --chat-bottom: 120px;
+      right: 24px;
+      bottom: var(--chat-bottom);
+      z-index: 9550;
+      width: min(360px, calc(100vw - 32px));
+      top: var(--chat-top, 118px);
+      background: rgba(6, 6, 8, 0.97);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border-hi);
+      border-radius: 18px;
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform-origin: bottom right;
+      transform: translateY(10px) scale(.96);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, visibility 0.22s ease;
+    }
+    #chitti-drawer.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: none;
+    }
+    @media (max-width: 640px) {
+      #chitti-drawer { --chat-bottom: 100px; right: 16px; }
+      #chitti-drawer .chitti-composer input { font-size: 16px; }
+    }
+    @media (max-height: 460px) {
+      #chitti-drawer .chitti-head { display: none; }
+      #chitti-drawer .chitti-composer { padding-block: 5px; }
+      #chitti-drawer #chittiMessages { padding-block: 6px; }
+    }
+
+    .chitti-head {
+      padding: 10px 14px;
+      background: rgba(14, 14, 18, 0.92);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      position: relative;
+      z-index: 4;
+    }
+    .chitti-brand-row { display: flex; align-items: center; gap: 9px; }
+    .chitti-brand-name { font-family: var(--font-orb); font-size: 14px; font-weight: 700; letter-spacing: 0.2em; color: #FFFFFF; }
+    .chitti-stage { position: relative; flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+    .chitti-orb-bg {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      pointer-events: none; z-index: 0;
+      background: radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.02) 42%, transparent 72%);
+    }
+    #chittiOrbSvg { width: min(296px, 84%); height: min(296px, 84%); display: block; margin-top: -12%; }
+
+    #chittiMessages {
+      position: relative; z-index: 2; flex: 1; overflow-y: auto; padding: 16px;
+      display: flex; flex-direction: column; gap: 10px; overscroll-behavior: contain;
+      transition: opacity 0.24s ease;
+    }
+    #chittiMessages .msg:first-child { margin-top: auto; }
+
+    .msg {
+      flex-shrink: 0; max-width: 86%; padding: 9px 13px; border-radius: 13px; font-size: 13px; line-height: 1.5;
+      white-space: pre-wrap; word-break: break-word; animation: msgPop 0.24s ease forwards;
+    }
+    @keyframes msgPop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .msg-bot {
+      align-self: flex-start; background: rgba(16, 16, 20, 0.82); border: 1px solid var(--border-hi);
+      color: #F5F5F7; backdrop-filter: blur(8px); border-bottom-left-radius: 4px;
+    }
+    .msg-user { align-self: flex-end; background: #FFFFFF; color: #040405; font-weight: 500; border-bottom-right-radius: 4px; }
+
+    .chitti-composer {
+      position: relative; z-index: 4; display: flex; align-items: center; gap: 7px;
+      padding: 11px 12px; border-top: 1px solid var(--border); background: rgba(12, 12, 15, 0.96);
+    }
+    .chitti-composer input {
+      flex: 1; min-width: 0; border: 1px solid var(--border-hi); border-radius: 999px;
+      padding: 9px 14px; font-size: 13px; background: #050507; color: #FFFFFF; outline: none;
+    }
+    .chitti-composer input:focus { border-color: #FFFFFF; }
+    .composer-circle {
+      width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border-hi);
+      background: rgba(255, 255, 255, 0.05); color: #FFFFFF;
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
+      transition: all 0.18s ease;
+    }
+    .composer-circle:hover { background: rgba(255, 255, 255, 0.14); }
+    .composer-circle.send-btn { background: #FFFFFF; color: #040405; border-color: #FFFFFF; }
+    #chittiLiveBtn.live-active { background: #FFFFFF; color: #040405; border-color: #FFFFFF; box-shadow: 0 0 18px rgba(255, 255, 255, 0.4); }
+    #chittiLiveBtn.live-active .wbar { animation: barPulse 0.8s ease-in-out infinite alternate; transform-origin: center; }
+    #chittiLiveBtn.live-active .wbar:nth-child(2) { animation-delay: 0.16s; }
+    #chittiLiveBtn.live-active .wbar:nth-child(3) { animation-delay: 0.32s; }
+    #chittiLiveBtn.live-active .wbar:nth-child(4) { animation-delay: 0.48s; }
+    @keyframes barPulse { from { transform: scaleY(0.45); } to { transform: scaleY(1.22); } }
+
+    /* Admin Login & Admin Studio */
+    .admin-login-box {
+      width: 100%; max-width: 420px; margin: auto; background: var(--elevated);
+      border: 1px solid var(--border-hi); border-radius: 18px; padding: 26px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 30px 80px rgba(0, 0, 0, 0.96);
+    }
+    .studio-shell {
+      width: 100%; max-width: 1120px; height: min(90vh, 840px); margin: auto;
+      background: var(--surface); border: 1px solid var(--border-hi); border-radius: 18px;
+      display: flex; flex-direction: column; overflow: hidden;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 36px 90px rgba(0, 0, 0, 0.98);
+    }
+    .studio-head { padding: 14px 20px; background: var(--elevated); border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .studio-body { flex: 1; display: grid; grid-template-columns: 215px 1fr; overflow: hidden; }
+    @media (max-width: 780px) { .studio-body { grid-template-columns: 1fr; grid-template-rows: auto 1fr; } }
+    .studio-nav { background: #070709; border-right: 1px solid var(--border); padding: 12px 10px; display: flex; flex-direction: column; gap: 4px; overflow-y: auto; }
+    @media (max-width: 780px) { .studio-nav { flex-direction: row; flex-wrap: wrap; border-right: none; border-bottom: 1px solid var(--border); } }
+    .studio-tab { text-align: left; padding: 9px 12px; border-radius: 8px; border: 1px solid transparent; background: transparent; color: var(--subtle); font-size: 12.5px; font-weight: 500; cursor: pointer; }
+    .studio-tab:hover { color: #FFFFFF; background: rgba(255, 255, 255, 0.05); }
+    .studio-tab.active { background: #FFFFFF; color: #040405; font-weight: 600; }
+    .studio-content { padding: 22px; overflow-y: auto; background: var(--bg); }
+    .admin-card { background: #0E0E12; border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+    .proof-photos { display:flex; flex-wrap:wrap; gap:10px; margin:12px 0; }
+    .proof-photos:empty { display:none; }
+    .proof-photos button { padding:0; border:1px solid var(--border-hi); border-radius:9px; overflow:hidden; cursor:pointer; background:var(--surface); color:white; }
+    .proof-photos img { display:block; width:100px; height:72px; object-fit:cover; }
+    .proof-photos span { display:block; font-size:12px; padding:5px; }
+    .project-banner img { width:100%; height:100%; object-fit:cover; }
+    #studioPanel select { color-scheme:dark; }
+    .icon-btn[hidden], .field[hidden] { display:none; }
+
+    #toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 9999;
+      padding: 9px 18px; border-radius: 999px; background: #FFFFFF; color: #040405;
+      font-size: 12.5px; font-weight: 600; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.9); display: none;
+    }
+    #toast.show { display: block; }
+
+  </style>
+</head>
+<body>
+
+  <!-- 1. FLOATING CENTERED PILL NAVBAR -->
+  <header class="navbar-pill">
+    <a href="#top" class="tr-brand" aria-label="Home">TR</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#skills" data-spy="skills">Skills</a>
+      <a href="#projects" data-spy="projects">Projects</a>
+      <a href="#experience" data-spy="experience">Experience</a>
+      <a href="#credentials" data-spy="credentials">Achievements</a>
+      <a href="#leadership" data-spy="leadership">Leadership</a>
+      <a href="#education" data-spy="education">Education</a>
+      <a href="#contact" data-spy="contact">Contact</a>
+    </nav>
+    <button id="mobMenuBtn" type="button" class="mob-menu-btn" aria-label="Toggle Menu">
+      <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </header>
+
+  <nav id="mobDrawer" class="mob-drawer" aria-label="Mobile Navigation">
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#credentials">Achievements</a>
+    <a href="#leadership">Leadership</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <main>
+    <!-- 2. HERO SECTION -->
+    <section id="top" class="hero">
+      <canvas id="neuralCanvas" aria-hidden="true"></canvas>
+      <div class="container hero-grid">
+        <div>
+          <h1 id="heroName" class="hero-h1">T Ramnarayan Srivatsankith</h1>
+          <p id="heroSubtitle" class="hero-subtitle">Web Developer &amp; AI Engineer</p>
+          <p id="heroBio" class="hero-bio">B.Tech student in Information Science and Engineering at M. S. Ramaiah University of Applied Sciences (MSRUAS), Bengaluru (CGPA 8.25/10, Class of 2027). Hands-on experience in Python, Java, C/C++, DSA, Flask, REST APIs, MySQL, MongoDB, computer vision, NLP, and ML systems.</p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">Explore Projects</a>
+            <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+            <a id="resumeLink" class="btn btn-secondary" href="/api/resume" target="_blank" rel="noopener noreferrer">Resume</a>
+          </div>
+
+          <div class="hero-socials">
+            <a id="heroGithub" href="https://github.com/Srivatsankith" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="GitHub">
+              <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.95 10.95 0 015.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.67.8.55A11.51 11.51 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            </a>
+            <a id="heroLinkedin" href="https://www.linkedin.com/in/srivatsankith/" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="LinkedIn">
+              <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-.98 1.83-2.02 3.77-2.02C20.5 8.68 21 11.1 21 14.3V21h-4v-5.9c0-1.41-.03-3.22-1.96-3.22-1.97 0-2.27 1.54-2.27 3.12V21H9V9z"/></svg>
+            </a>
+            <a id="heroInstagram" href="https://www.instagram.com/ankith_t_/" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Instagram">
+              <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a id="heroEmail" href="mailto:srivatsankith.toopurani@gmail.com" class="icon-btn" aria-label="Email">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+            </a>
+          </div>
+          <button type="button" class="hero-chitti-hint" onclick="openChitti()" aria-controls="chitti-drawer">
+            <span>Have questions about my work?</span>
+            <strong>Ask CHITTI &rarr;</strong>
+          </button>
+        </div>
+
+        <div class="portrait-wrap">
+          <div class="portrait-bezel">
+            <div class="portrait-inner">
+              <img id="portraitImg" alt="Portrait of T Ramnarayan Srivatsankith" />
+              <div id="portraitPlaceholder" class="portrait-placeholder">
+                <svg width="116" height="116" viewBox="0 0 116 116" fill="none" aria-hidden="true">
+                  <rect x="8" y="8" width="100" height="100" rx="18" stroke="rgba(255,255,255,0.12)" stroke-dasharray="4 6"/>
+                  <circle cx="58" cy="58" r="38" stroke="rgba(255,255,255,0.24)"/>
+                  <text x="58" y="67" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="30" font-weight="800" fill="#FFFFFF">TR</text>
+                </svg>
+                <span class="mono" style="font-size:10px;color:var(--subtle);letter-spacing:0.14em;">PORTRAIT</span>
+              </div>
+              <div class="portrait-controls" style="display:none">
+                <label class="btn btn-primary btn-xs" style="cursor:pointer;">
+                  Upload Photo
+                  <input id="portraitUploadInput" type="file" accept="image/*" style="display:none;" />
+                </label>
+                <button id="portraitResetBtn" type="button" class="btn btn-secondary btn-xs" style="display:none;">Reset</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SKILLS MATRIX -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Skills Matrix</h2>
+          <p class="section-sub">Languages, frameworks and tools I use.</p>
+        </div>
+        <div id="skillsGrid" class="skills-grid"></div>
+      </div>
+    </section>
+
+    <!-- 4. PROJECTS -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">SELECTED WORK</div>
+          <h2 class="section-title">Projects</h2>
+          <p class="section-sub">Four builds across voice AI, computer vision, knowledge graphs, and constraint optimization.</p>
+        </div>
+        <div id="projectsGrid" class="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- 5. INTERNSHIPS & TRAINING -->
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">EXPERIENCE</div>
+          <h2 class="section-title">Internships &amp; Training</h2>
+        </div>
+        <div id="experienceList" class="timeline"></div>
+      </div>
+    </section>
+
+    <!-- 6. CERTIFICATIONS, EVENTS, HACKATHONS & PUBLISHED PAPERS -->
+    <section id="credentials" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">VERIFIED ARCHIVE</div>
+          <h2 class="section-title">Certifications, Events, Hackathons &amp; Published Papers</h2>
+          <p class="section-sub">Click any card to inspect full proof details in the lightbox.</p>
+        </div>
+        <div id="credFilters" class="filter-bar"></div>
+        <div id="credsGrid" class="creds-grid"></div>
+      </div>
+    </section>
+
+    <!-- 7. LEADERSHIP EXPERIENCES -->
+    <section id="leadership" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">COMMUNITY</div>
+          <h2 class="section-title">Leadership Experiences</h2>
+        </div>
+        <div id="leadershipGrid" class="lead-grid"></div>
+      </div>
+    </section>
+
+    <!-- 8. EDUCATION -->
+    <section id="education" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">ACADEMICS</div>
+          <h2 class="section-title">Education</h2>
+        </div>
+        <div id="educationList" class="edu-list"></div>
+      </div>
+    </section>
+
+    <!-- 9. CONTACT -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">CONTACT</div>
+          <h2 class="section-title">Get in Touch</h2>
+          <p class="section-sub">Open to software development roles, AI engineering internships, and research collaborations.</p>
+        </div>
+        <div class="contact-grid">
+          <div id="contactInfoCard" class="card contact-panel"></div>
+          <form id="contactForm" class="card contact-panel" novalidate>
+            <div class="grid-2">
+              <div class="field"><label for="cName">Name</label><input id="cName" type="text" placeholder="Your name" required /></div>
+              <div class="field"><label for="cEmail">Email</label><input id="cEmail" type="email" placeholder="you@example.com" required /></div>
+            </div>
+            <div class="field"><label for="cMessage">Message</label><textarea id="cMessage" rows="5" placeholder="Write your message..." required></textarea></div>
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+              <button type="submit" class="btn btn-primary btn-sm">Send Message</button>
+              <span id="contactStatus" class="mono" style="font-size:11.5px;color:var(--muted);"></span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span id="footerCopy">&copy; 2026 T Ramnarayan Srivatsankith Portfolio</span>
+  </footer>
+
+  <!-- CASE STUDY DRAWER -->
+  <div id="caseStudyDrawer" class="overlay" role="dialog" aria-modal="true" aria-label="Project Case Study">
+    <div class="drawer-panel">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--border);margin-bottom:18px;">
+          <div>
+            <div id="csMeta" class="mono" style="font-size:11px;color:var(--subtle);text-transform:uppercase;letter-spacing:0.1em;"></div>
+            <h3 id="csTitle" style="font-size:21px;font-weight:700;margin-top:4px;"></h3>
+          </div>
+          <button type="button" class="icon-btn" onclick="closeOverlay('caseStudyDrawer')" aria-label="Close">&times;</button>
+        </div>
+        <div id="csBanner" style="margin-bottom:16px;border-radius:12px;overflow:hidden;border:1px solid var(--border);background:#09090B;"></div>
+        <h4 class="mono" style="font-size:10.5px;color:var(--subtle);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:6px;">Overview</h4>
+        <p id="csSummary" style="margin:0 0 16px;font-size:14px;color:var(--muted);line-height:1.62;"></p>
+        <h4 class="mono" style="font-size:10.5px;color:var(--subtle);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:6px;">Highlights</h4>
+        <ul id="csBullets" class="bullets" style="margin-bottom:18px;"></ul>
+        <h4 class="mono" style="font-size:10.5px;color:var(--subtle);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:6px;">Stack</h4>
+        <div id="csTech" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-top:16px;border-top:1px solid var(--border);margin-top:24px;">
+        <button id="csTryChittiBtn" type="button" class="btn btn-secondary btn-sm" style="display:none;" onclick="closeOverlay('caseStudyDrawer');openChitti();">Open CHITTI</button>
+        <a id="csRepoLink" href="https://github.com/Srivatsankith" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="margin-left:auto;">GitHub &nearr;</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX VIEWER -->
+  <div id="lightboxModal" class="overlay" role="dialog" aria-modal="true" aria-label="Proof Viewer">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+        <div>
+          <span id="lbCat" class="tag tag-bright"></span>
+          <h3 id="lbTitle" style="font-size:19px;font-weight:700;margin-top:8px;"></h3>
+          <div id="lbMeta" class="mono" style="font-size:11.5px;color:var(--subtle);margin-top:3px;"></div>
+        </div>
+        <button type="button" class="icon-btn" onclick="closeOverlay('lightboxModal')" aria-label="Close">&times;</button>
+      </div>
+      <div id="lbVisual" class="lightbox-visual"></div>
+      <p id="lbNote" style="margin:0;font-size:13.5px;color:var(--muted);line-height:1.58;"></p>
+    </div>
+  </div>
+
+  <!-- HIDDEN DIRECT HS256 JWT ADMIN LOGIN MODAL -->
+  <div id="adminLoginModal" class="overlay" role="dialog" aria-modal="true" aria-label="Admin Login">
+    <div class="admin-login-box">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;">
+        <div>
+          <div class="mono" style="font-size:10px;color:var(--subtle);letter-spacing:0.12em;">HS256 JWT AUTH</div>
+          <h3 style="font-size:20px;font-weight:700;margin-top:3px;">Admin Sign In</h3>
+        </div>
+        <button type="button" class="icon-btn" style="width:32px;height:32px;" onclick="closeOverlay('adminLoginModal')" aria-label="Close">&times;</button>
+      </div>
+      <form id="adminLoginForm" novalidate>
+        <div class="field">
+          <label for="admEmail">Admin Username</label>
+          <input id="admEmail" type="text" autocomplete="username" required />
+        </div>
+        <div class="field">
+          <label for="admPass">Password</label>
+          <div class="pw-wrap">
+            <input id="admPass" type="password" placeholder="Enter password" autocomplete="current-password" required />
+            <button type="button" class="pw-eye" onclick="togglePw('admPass')" aria-label="Toggle password">
+              <svg width="16" height="16" fill="none" stroke="#FFFFFF" stroke-width="1.8" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg>
+            </button>
+          </div>
+        </div>
+        <div id="admError" class="mono" style="display:none;font-size:11.5px;color:#FFFFFF;background:rgba(255,255,255,0.08);border:1px solid var(--border-hi);padding:8px 10px;border-radius:7px;margin-bottom:12px;"></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Sign In</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADMIN STUDIO -->
+  <div id="adminStudio" class="overlay" role="dialog" aria-modal="true" aria-label="Admin Studio">
+    <div class="studio-shell">
+      <div class="studio-head">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="tr-brand" style="width:32px;height:32px;font-size:11.5px;">TR</span>
+          <div>
+            <div style="font-weight:700;font-size:15px;line-height:1.1;">Admin Studio</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="saveAndApply()">Save &amp; Apply</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="signOutAdmin()">Sign Out</button>
+          <button type="button" class="icon-btn" style="width:32px;height:32px;" onclick="closeOverlay('adminStudio')" aria-label="Close">&times;</button>
+        </div>
+      </div>
+      <div class="studio-body">
+        <nav class="studio-nav" aria-label="Studio Tabs">
+          <button type="button" class="studio-tab active" data-tab="profile">Profile &amp; Hero</button>
+          <button type="button" class="studio-tab" data-tab="skills">Skills</button>
+          <button type="button" class="studio-tab" data-tab="projects">Projects</button>
+          <button type="button" class="studio-tab" data-tab="internships">Internships</button>
+          <button type="button" class="studio-tab" data-tab="credentials">Achievements</button>
+          <button type="button" class="studio-tab" data-tab="leadership">Leadership</button>
+          <button type="button" class="studio-tab" data-tab="education">Education</button>
+        </nav>
+        <div id="studioPanel" class="studio-content"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP-LEVEL CHITTI FLOATING LAUNCHER (DIRECTLY INSIDE BODY, ALWAYS VISIBLE) -->
+  <div id="chitti-launcher" class="chitti-launcher" aria-label="Open CHITTI AI Assistant">
+    <button type="button" id="chitti-bubble" class="chitti-thought-bubble">Ask me anything</button>
+    <button type="button" id="chitti-btn" class="chitti-btn" aria-controls="chitti-drawer" aria-expanded="false" aria-label="Chat with CHITTI">
+      <svg width="56" height="56" viewBox="0 0 64 64" fill="none" style="display:block;width:56px;height:56px;flex-shrink:0;" aria-hidden="true">
+        <line x1="32" y1="11" x2="32" y2="18" stroke="#E4E4E7" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="32" cy="8" r="4.2" fill="#FFFFFF"/>
+        <rect x="4" y="29" width="7" height="14" rx="3.5" fill="#D4D4D8"/>
+        <rect x="53" y="29" width="7" height="14" rx="3.5" fill="#D4D4D8"/>
+        <rect x="11" y="18" width="42" height="34" rx="14" fill="#F4F4F5" stroke="#FFFFFF" stroke-width="1"/>
+        <rect x="17" y="24" width="30" height="19" rx="8" fill="#09090B"/>
+        <rect x="23" y="29.5" width="5.5" height="7" rx="2.75" fill="#FFFFFF"/>
+        <rect x="35.5" y="29.5" width="5.5" height="7" rx="2.75" fill="#FFFFFF"/>
+        <path d="M27.5 39.2 Q32 42 36.5 39.2" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+        <path d="M22 54 Q32 58 42 54" stroke="#E4E4E7" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- CHITTI RIGHT-SIDE DRAWER -->
+  <aside id="chitti-drawer" aria-label="CHITTI AI Voice Assistant">
+    <div class="chitti-head">
+      <div class="chitti-brand-row">
+        <svg width="24" height="24" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <circle cx="32" cy="8" r="4.2" fill="#FFFFFF"/>
+          <rect x="11" y="18" width="42" height="34" rx="14" fill="#F4F4F5"/>
+          <rect x="17" y="24" width="30" height="19" rx="8" fill="#09090B"/>
+          <rect x="23" y="29.5" width="5.5" height="7" rx="2.75" fill="#FFFFFF"/>
+          <rect x="35.5" y="29.5" width="5.5" height="7" rx="2.75" fill="#FFFFFF"/>
+        </svg>
+        <span class="chitti-brand-name">CHITTI</span>
+      </div>
+    </div>
+
+    <div class="chitti-stage">
+      <!-- 5-Layer Concentric-Ring Monochrome SVG Orb using exact SVG animateTransform -->
+      <div class="chitti-orb-bg" aria-hidden="true">
+        <svg id="chittiOrbSvg" viewBox="0 0 260 260" fill="none">
+          <defs>
+            <radialGradient id="orbCoreGrad" cx="44%" cy="38%" r="62%">
+              <stop offset="0%" stop-color="#3F3F46"/>
+              <stop offset="58%" stop-color="#141418"/>
+              <stop offset="100%" stop-color="#050507"/>
+            </radialGradient>
+            <filter id="orbGlow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="2.6" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <!-- Layer 0: Core Sphere & CHITTI wordmark -->
+          <circle cx="130" cy="130" r="52" fill="url(#orbCoreGrad)" stroke="rgba(255,255,255,0.34)" stroke-width="1.2" filter="url(#orbGlow)"/>
+          <text x="130" y="135" text-anchor="middle" font-family="Orbitron, sans-serif" font-size="14" font-weight="700" letter-spacing="2.2" fill="#FFFFFF">CHITTI</text>
+          <!-- Layer 1: Inner Dash Ring (r=68, 32 dashes, CW 28s) -->
+          <g id="orbRing1">
+            <animateTransform id="animRing1" attributeName="transform" type="rotate" from="0 130 130" to="360 130 130" dur="28s" repeatCount="indefinite"/>
+          </g>
+          <!-- Layer 2: Middle Braided Double Ring (r=83.5 & r=87.5 + micro-hatch r=85.5, CCW 42s) -->
+          <g id="orbRing2">
+            <circle cx="130" cy="130" r="83.5" stroke="rgba(255,255,255,0.45)" stroke-width="0.9"/>
+            <circle cx="130" cy="130" r="87.5" stroke="rgba(255,255,255,0.45)" stroke-width="0.9"/>
+            <circle cx="130" cy="130" r="85.5" stroke="rgba(255,255,255,0.32)" stroke-width="2" stroke-dasharray="1.5 3"/>
+            <animateTransform id="animRing2" attributeName="transform" type="rotate" from="360 130 130" to="0 130 130" dur="42s" repeatCount="indefinite"/>
+          </g>
+          <!-- Layer 3: Outer Dotted Ring (r=102, 120 dots, CW 60s) -->
+          <g id="orbRing3">
+            <animateTransform id="animRing3" attributeName="transform" type="rotate" from="0 130 130" to="360 130 130" dur="60s" repeatCount="indefinite"/>
+          </g>
+          <!-- Layer 4: Detached Bottom Glowing Arc (r=118, ~94 deg, CW 14s) -->
+          <g id="orbRing4" filter="url(#orbGlow)">
+            <path d="M 43.7 210.5 A 118 118 0 0 0 216.3 210.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+            <animateTransform id="animRing4" attributeName="transform" type="rotate" from="0 130 130" to="360 130 130" dur="14s" repeatCount="indefinite"/>
+          </g>
+        </svg>
+      </div>
+      <div id="chittiMessages" role="log" aria-live="polite"></div>
+    </div>
+
+    <form id="chittiForm" class="chitti-composer">
+      <input id="chittiInput" type="text" placeholder="Ask CHITTI..." autocomplete="off" />
+      <button id="chittiMicBtn" type="button" class="composer-circle" title="Voice Input" aria-label="Voice Input">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path d="M12 2a3 3 0 00-3 3v7a3 3 0 006 0V5a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2M12 19v3"/></svg>
+      </button>
+      <button id="chittiLiveBtn" type="button" class="composer-circle" title="Live Talk Mode" aria-label="Live Talk Mode">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <rect class="wbar" x="3.2" y="10.2" width="2.2" height="5.6" rx="1.1"/>
+          <rect class="wbar" x="7.4" y="6.8" width="2.2" height="12.4" rx="1.1"/>
+          <rect class="wbar" x="11.6" y="8.4" width="2.2" height="9.2" rx="1.1"/>
+          <rect class="wbar" x="15.8" y="11" width="2.2" height="4.4" rx="1.1"/>
+          <path d="M19.6 2.2c.2 1.6.9 2.3 2.5 2.5-1.6.2-2.3.9-2.5 2.5-.2-1.6-.9-2.3-2.5-2.5 1.6-.2 2.3-.9 2.5-2.5z"/>
+        </svg>
+      </button>
+      <button type="submit" class="composer-circle send-btn" title="Send" aria-label="Send">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </button>
+    </form>
+  </aside>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =====================================================================
+       DEFENSIVE STORAGE & HELPERS
+       ===================================================================== */
+    const memStore = new Map();
+    function safeGet(kind, k) {
+      try { return (kind === 'session' ? window.sessionStorage : window.localStorage).getItem(k); }
+      catch (_) { return memStore.has(kind + ':' + k) ? memStore.get(kind + ':' + k) : null; }
+    }
+    function safeSet(kind, k, v) {
+      try { (kind === 'session' ? window.sessionStorage : window.localStorage).setItem(k, v); return true; }
+      catch (_) { memStore.set(kind + ':' + k, String(v)); return false; }
+    }
+    function safeDel(kind, k) {
+      try { (kind === 'session' ? window.sessionStorage : window.localStorage).removeItem(k); } catch (_) {}
+      memStore.delete(kind + ':' + k);
+    }
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    }
+    function clone(o) { return JSON.parse(JSON.stringify(o)); }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      if (!t) return;
+      t.textContent = msg; t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+    }
+    function copyText(text, label) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+        showToast(label ? 'Copied ' + label : 'Copied');
+      } catch (_) { showToast('Copy unavailable'); }
+    }
+    function compressImg(file, maxDim, q, cb) {
+      const r = new FileReader();
+      r.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          let w = img.width, h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w >= h) { h = Math.round(h * maxDim / w); w = maxDim; }
+            else { w = Math.round(w * maxDim / h); h = maxDim; }
+          }
+          const c = document.createElement('canvas'); c.width = w; c.height = h;
+          c.getContext('2d').drawImage(img, 0, 0, w, h);
+          cb(c.toDataURL('image/jpeg', q));
+        };
+        img.src = r.result;
+      };
+      r.readAsDataURL(file);
+    }
+    function closeOverlay(id) { const el = document.getElementById(id); if (el) el.classList.remove('open'); }
+    function togglePw(id) { const el = document.getElementById(id); if (el) el.type = el.type === 'password' ? 'text' : 'password'; }
+
+    /* =====================================================================
+       CONSTANTS, AUTH & CLEANUP
+       ===================================================================== */
+
+
+    const JWT_KEY = 'trs_admin_jwt_v2';
+    const GEMINI_KEY = 'trs_chitti_gemini_key';
+    const GEMINI_MODEL_KEY = 'trs_chitti_gemini_model';
+
+    ['trs_admin_auth_v1', 'trs_admin_auth_noir_v2', 'trs_admin_pass_hash', 'trs_admin_salt'].forEach(k => {
+      safeDel('local', k); safeDel('session', k);
+    });
+
+    /* =====================================================================
+       DEFAULT PORTFOLIO DATA
+       ===================================================================== */
+    let portfolioData;
+    let activeCredFilter = 'All';
+
+    /* =====================================================================
+       MONOCHROME INLINE SVG ICONS & BANNERS
+       ===================================================================== */
+    function getSkillSvg(name) {
+      const n = String(name).toLowerCase();
+      if (n.includes('python')) return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3c-3 0-4 1.3-4 3v2h4v1H6.5C4.5 9 3 10.5 3 13s1.5 4 3.5 4H8v-2c0-1.7 1.3-3 3-3h4c1.7 0 3-1.3 3-3V6c0-1.7-1.3-3-6-3z"/><path d="M12 21c3 0 4-1.3 4-3v-2h-4v-1h5.5c2 0 3.5-1.5 3.5-4s-1.5-4-3.5-4H16v2c0 1.7-1.3 3-3 3H9"/></svg>';
+      if (n.includes('java') && !n.includes('script')) return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 16h9a3 3 0 003-3v-2H6v5z"/><path d="M18 11h1.5a2 2 0 010 4H18M5 19h12M10 7c0-1 1.5-1.5 1.5-3M14 7c0-1 1.5-1.5 1.5-3"/></svg>';
+      if (n === 'c' || n === 'c++') return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M14.5 9.8a3.5 3.5 0 100 4.4"/></svg>';
+      if (n.includes('data') || n.includes('mysql') || n.includes('mongo')) return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg>';
+      if (n.includes('algo') || n.includes('neural') || n.includes('tensor')) return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="12" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 11l8-4M8 13l8 4"/></svg>';
+      if (n.includes('flask') || n.includes('api')) return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 3h6M10 3v5l-5 9a2 2 0 001.8 3h10.4a2 2 0 001.8-3l-5-9V3"/></svg>';
+      if (n.includes('html') || n.includes('css') || n.includes('script')) return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 9l-3 3 3 3M16 9l3 3-3 3M13.5 6l-3 12"/></svg>';
+      if (n.includes('vision') || n.includes('opencv') || n.includes('media')) return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg>';
+      if (n.includes('git')) return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 8v8M18 10c0 5-6 4-12 6"/></svg>';
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12h8M12 8v8"/></svg>';
+    }
+
+    function getProjectBanner(type) {
+      if (type === 'orb') return '<svg viewBox="0 0 400 170" fill="none"><circle cx="200" cy="85" r="28" stroke="#FFFFFF" stroke-opacity="0.8"/><circle cx="200" cy="85" r="44" stroke="#FFFFFF" stroke-opacity="0.4" stroke-dasharray="6 5"/><circle cx="200" cy="85" r="62" stroke="#FFFFFF" stroke-opacity="0.22"/><text x="200" y="89" text-anchor="middle" font-family="Orbitron,sans-serif" font-size="9" fill="#FFFFFF" letter-spacing="2">CHITTI</text></svg>';
+      if (type === 'vision') return '<svg viewBox="0 0 400 170" fill="none"><rect x="130" y="30" width="140" height="110" rx="10" stroke="#FFFFFF" stroke-opacity="0.35"/><path d="M165 110L185 60L205 100L225 55L245 105" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="1.6"/><circle cx="185" cy="60" r="3" fill="#FFF"/><circle cx="225" cy="55" r="3" fill="#FFF"/></svg>';
+      if (type === 'graph') return '<svg viewBox="0 0 400 170" fill="none"><circle cx="130" cy="85" r="10" stroke="#FFF"/><circle cx="200" cy="48" r="10" stroke="#FFF"/><circle cx="200" cy="122" r="10" stroke="#FFF"/><circle cx="270" cy="85" r="10" stroke="#FFF"/><path d="M139 80L191 53M139 90L191 117M209 53L261 80M209 117L261 90" stroke="#FFFFFF" stroke-opacity="0.5"/></svg>';
+      return '<svg viewBox="0 0 400 170" fill="none"><rect x="85" y="45" width="90" height="14" rx="4" fill="#FFFFFF" fill-opacity="0.75"/><rect x="135" y="75" width="120" height="14" rx="4" fill="#FFFFFF" fill-opacity="0.45"/><rect x="195" y="105" width="110" height="14" rx="4" fill="#FFFFFF" fill-opacity="0.28"/><line x1="85" y1="30" x2="85" y2="140" stroke="#FFFFFF" stroke-opacity="0.2"/></svg>';
+    }
+
+    /* =====================================================================
+       RENDER ALL SECTIONS
+       ===================================================================== */
+    function renderAll() {
+      const p = portfolioData.profile;
+      document.getElementById('heroName').textContent = p.name;
+      document.getElementById('heroSubtitle').textContent = p.subtitle;
+      document.getElementById('heroBio').textContent = p.bio;
+      const instagram = p.instagram?.trim() || 'https://www.instagram.com/ankith_t_/';
+      const socialLinks = [['heroGithub',p.github],['heroLinkedin',p.linkedin],['heroInstagram',instagram]];
+      for (const [id,url] of socialLinks) {
+        const link = document.getElementById(id);
+        link.hidden = !url;
+        if (url) link.href = url;
+        else link.removeAttribute('href');
+        link.title = link.getAttribute('aria-label');
+      }
+      document.getElementById('heroEmail').href = 'mailto:' + p.email;
+      document.getElementById('footerCopy').textContent = '© 2026 ' + p.name + ' Portfolio';
+
+      // Portrait
+      document.querySelector(".portrait-controls").style.display = hasValidJwt() ? "" : "none";
+      const pData = portfolioData.portrait;
+      const img = document.getElementById('portraitImg');
+      const ph = document.getElementById('portraitPlaceholder');
+      const rst = document.getElementById('portraitResetBtn');
+      if (pData) { img.src = pData; img.style.display = 'block'; ph.style.display = 'none'; rst.style.display = 'inline-flex'; }
+      else { img.style.display = 'none'; ph.style.display = 'flex'; rst.style.display = 'none'; }
+
+      // Skills
+      document.getElementById('skillsGrid').innerHTML = portfolioData.skills.map(g =>
+        '<div class="card skill-group"><h3>' + esc(g.category) + '</h3><div class="skill-chips">' +
+        g.items.map(it => '<span class="skill-chip"><span class="skill-icon">' + getSkillSvg(it) + '</span><span>' + esc(it) + '</span></span>').join('') +
+        '</div></div>'
+      ).join('');
+
+      // Projects
+      document.getElementById('projectsGrid').innerHTML = portfolioData.projects.map((pr, i) =>
+        '<article class="card project-card" onclick="openCaseStudy(' + i + ')">' +
+          '<div class="project-banner"><span class="project-idx">0' + (i + 1) + '</span>' + (pr.photos?.length ? '<img src="' + esc(pr.photos[0]) + '" alt="' + esc(pr.title) + '">' : getProjectBanner(pr.banner)) + '</div>' +
+          '<div class="project-body"><h3>' + esc(pr.title) + '</h3><p>' + esc(pr.summary) + '</p>' +
+          '<div class="project-tech">' + (pr.tech || []).slice(0, 5).map(t => '<span class="tag">' + esc(t) + '</span>').join('') + '</div></div>' +
+          '<div class="project-foot"><span>Case Study</span><span>Inspect &rarr;</span></div>' +
+        '</article>'
+      ).join('');
+
+      // Experience
+      document.getElementById('experienceList').innerHTML = portfolioData.internships.map((it,i) =>
+        '<div class="tl-item"><span class="tl-dot"></span><div class="card exp-card">' +
+          '<div class="exp-top"><div><h3>' + esc(it.org) + '</h3><div class="exp-role">' + esc(it.role) + '</div></div>' +
+          '<span class="exp-period">' + esc(it.duration) + '</span></div>' +
+          '<ul class="bullets">' + (it.bullets || []).map(b => '<li>' + esc(b) + '</li>').join('') + '</ul>' +
+          photoGallery('internships',i) + '</div></div>'
+      ).join('');
+
+      // Credentials & Published Papers
+      const cats = ['All', 'Certifications', 'Events', 'Hackathons', 'Published Papers'];
+      document.getElementById('credFilters').innerHTML = cats.map(cat =>
+        '<button type="button" class="filter-pill' + (activeCredFilter === cat ? ' active' : '') + '" onclick="activeCredFilter=\'' + cat + '\';renderAll();">' + cat + '</button>'
+      ).join('');
+      const filtered = activeCredFilter === 'All'
+        ? portfolioData.credentials
+        : portfolioData.credentials.filter(c => c.category === activeCredFilter);
+      if (activeCredFilter === 'Published Papers' && filtered.length === 0) {
+        document.getElementById('credsGrid').innerHTML =
+          '<div class="card empty-papers"><div class="mono" style="font-size:11px;color:var(--subtle);margin-bottom:8px;">PUBLISHED PAPERS</div>' +
+          '<h3 style="font-size:18px;margin-bottom:6px;">No finalized published papers added yet</h3>' +
+          '<p style="margin:0;color:var(--subtle);font-size:13.5px;">Published papers can be added and managed securely via the Admin Studio.</p></div>';
+      } else {
+        document.getElementById('credsGrid').innerHTML = filtered.map(c => {
+          const idx = portfolioData.credentials.indexOf(c);
+          return '<article class="card cred-card" onclick="openLightbox(' + idx + ')">' +
+            '<div class="proof-frame">' + (c.img ? '<img src="' + c.img + '" alt="' + esc(c.title) + '"/>' : '<div class="proof-seal"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 2l3 6 6 .9-4.5 4.4 1.1 6.2L12 16.5 6.4 19.5l1.1-6.2L3 8.9 9 8l3-6z"/></svg><span class="mono" style="font-size:10px;letter-spacing:0.1em;">PROOF ARCHIVE</span></div>') + '</div>' +
+            '<div class="cred-body"><span class="tag tag-bright" style="width:fit-content;">' + esc(c.category) + '</span><h3>' + esc(c.title) + '</h3>' +
+            '<div class="cred-issuer">' + esc(c.issuer || c.venue || '') + '</div>' +
+            '<div class="cred-foot mono" style="font-size:11px;color:var(--subtle);"><span>' + esc(c.date || c.year || '') + '</span><span>View &rarr;</span></div></div>' +
+          '</article>';
+        }).join('');
+      }
+
+      // Leadership
+      document.getElementById('leadershipGrid').innerHTML = portfolioData.leadership.map(l =>
+        '<div class="card lead-card"><span class="tag" style="width:fit-content;">' + esc(l.org) + '</span><h3>' + esc(l.role) + '</h3><p>' + esc(l.desc) + '</p></div>'
+      ).join('');
+
+      // Education
+      document.getElementById('educationList').innerHTML = portfolioData.education.map(e =>
+        '<div class="card edu-card"><div><h3>' + esc(e.degree) + '</h3><p>' + esc(e.inst) + ' &bull; ' + esc(e.year) + '</p></div><span class="tag tag-bright">' + esc(e.score) + '</span></div>'
+      ).join('');
+
+      // Contact Info Card
+      document.getElementById('contactInfoCard').innerHTML =
+        '<div class="contact-row"><div><div class="mono" style="font-size:10.5px;color:var(--subtle);">EMAIL</div><div style="font-size:14px;">' + esc(p.email) + '</div></div><button type="button" class="btn btn-ghost btn-xs" onclick="copyText(\'' + esc(p.email) + '\',\'email\')">Copy</button></div>' +
+        '<div class="contact-row"><div><div class="mono" style="font-size:10.5px;color:var(--subtle);">PHONE</div><div style="font-size:14px;">' + esc(p.phone) + '</div></div><button type="button" class="btn btn-ghost btn-xs" onclick="copyText(\'' + esc(p.phone) + '\',\'phone\')">Copy</button></div>' +
+        '<div class="contact-row"><div><div class="mono" style="font-size:10.5px;color:var(--subtle);">LOCATION</div><div style="font-size:14px;">' + esc(p.location) + '</div></div></div>' +
+        '<div class="hero-socials" id="contactSocials" style="margin-top:18px"></div>';
+      const contactSocials = document.getElementById('contactSocials');
+      for (const [id,url] of socialLinks) {
+        if (!url) continue;
+        const link = document.getElementById(id).cloneNode(true);
+        link.removeAttribute('id');
+        contactSocials.appendChild(link);
+      }
+
+    }
+
+    function openCaseStudy(idx) {
+      const pr = portfolioData.projects[idx];
+      if (!pr) return;
+      document.getElementById('csMeta').textContent = 'PROJECT 0' + (idx + 1);
+      document.getElementById('csTitle').textContent = pr.title;
+      document.getElementById('csBanner').innerHTML = pr.photos?.length ? photoGallery('projects',idx) : getProjectBanner(pr.banner);
+      document.getElementById('csSummary').textContent = pr.summary;
+      document.getElementById('csBullets').innerHTML = (pr.bullets || []).map(b => '<li>' + esc(b) + '</li>').join('');
+      document.getElementById('csTech').innerHTML = (pr.tech || []).map(t => '<span class="tag">' + esc(t) + '</span>').join('');
+      document.getElementById('csRepoLink').href = pr.repo || portfolioData.profile.github;
+      document.getElementById('csTryChittiBtn').style.display = pr.id === 'chitti' ? 'inline-flex' : 'none';
+      document.getElementById('caseStudyDrawer').classList.add('open');
+    }
+
+    function openLightbox(idx) {
+      showProof(portfolioData.credentials[idx]);
+    }
+    function showProof(c) {
+      if (!c) return;
+      document.getElementById('lbCat').textContent = c.category;
+      document.getElementById('lbTitle').textContent = c.title;
+      document.getElementById('lbMeta').textContent = (c.issuer || c.venue || '') + (c.date || c.year ? ' • ' + (c.date || c.year) : '');
+      document.getElementById('lbVisual').innerHTML = c.img
+        ? '<img src="' + c.img + '" alt="' + esc(c.title) + '"/>'
+        : '<div class="proof-seal" style="padding:48px 24px;"><svg width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 2l3 6 6 .9-4.5 4.4 1.1 6.2L12 16.5 6.4 19.5l1.1-6.2L3 8.9 9 8l3-6z"/></svg><span class="mono" style="font-size:11px;margin-top:8px;">NO IMAGE UPLOADED</span></div>';
+      document.getElementById('lbNote').textContent = c.note || c.abstract || '';
+      document.getElementById('lightboxModal').classList.add('open');
+    }
+
+    /* =====================================================================
+       CHITTI SVG ORB GENERATION, VOICE & LIVE TALK
+       ===================================================================== */
+    function initChittiOrbGeometry() {
+      const NS = 'http://www.w3.org/2000/svg';
+      const r1 = document.getElementById('orbRing1');
+      if (r1) {
+        for (let i = 0; i < 32; i++) {
+          const a = (i / 32) * Math.PI * 2;
+          const l = document.createElementNS(NS, 'line');
+          l.setAttribute('x1', (130 + 65 * Math.cos(a)).toFixed(2));
+          l.setAttribute('y1', (130 + 65 * Math.sin(a)).toFixed(2));
+          l.setAttribute('x2', (130 + 71 * Math.cos(a)).toFixed(2));
+          l.setAttribute('y2', (130 + 71 * Math.sin(a)).toFixed(2));
+          l.setAttribute('stroke', 'rgba(255,255,255,0.68)');
+          l.setAttribute('stroke-width', '2');
+          l.setAttribute('stroke-linecap', 'round');
+          r1.insertBefore(l, r1.firstChild);
+        }
+      }
+      const r3 = document.getElementById('orbRing3');
+      if (r3) {
+        for (let i = 0; i < 120; i++) {
+          const a = (i / 120) * Math.PI * 2;
+          const c = document.createElementNS(NS, 'circle');
+          c.setAttribute('cx', (130 + 102 * Math.cos(a)).toFixed(2));
+          c.setAttribute('cy', (130 + 102 * Math.sin(a)).toFixed(2));
+          c.setAttribute('r', i % 5 === 0 ? '1.3' : '0.8');
+          c.setAttribute('fill', i % 5 === 0 ? 'rgba(255,255,255,0.72)' : 'rgba(255,255,255,0.34)');
+          r3.insertBefore(c, r3.firstChild);
+        }
+      }
+    }
+
+    function setArcSpeed(sec) {
+      const a4 = document.getElementById('animRing4');
+      if (a4) a4.setAttribute('dur', sec + 's');
+    }
+
+    function alignChat() {
+      const name = document.getElementById('heroName');
+      const top = name.getBoundingClientRect().top + window.scrollY;
+      const nav = document.querySelector('.navbar-pill').getBoundingClientRect().bottom;
+      document.getElementById('chitti-drawer').style.setProperty('--chat-top', Math.max(nav + 10, top) + 'px');
+    }
+    function openChitti() {
+      alignChat();
+      document.getElementById('chitti-drawer').classList.add('open');
+      document.getElementById('chitti-launcher').classList.add('chatting');
+      document.getElementById('chitti-btn').setAttribute('aria-expanded', 'true');
+      const box = document.getElementById('chittiMessages');
+      if (!box.children.length) appendMsg('Hello! I am CHITTI, Ankith\'s AI assistant. Ask me about his projects, skills, internships, achievements, or education.', 'bot');
+    }
+    function closeChitti() {
+      document.getElementById('chitti-drawer').classList.remove('open');
+      document.getElementById('chitti-launcher').classList.remove('chatting');
+      document.getElementById('chitti-btn').setAttribute('aria-expanded', 'false');
+      stopLive();
+    }
+    function appendMsg(text, who) {
+      const box = document.getElementById('chittiMessages');
+      const d = document.createElement('div');
+      d.className = 'msg ' + (who === 'user' ? 'msg-user' : 'msg-bot');
+      d.textContent = text;
+      box.appendChild(d);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    let liveOn = false, activeRec = null;
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+
+    function speakText(text, onDone) {
+      if (!('speechSynthesis' in window)) { setArcSpeed(14); if (onDone) onDone(); return; }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.rate = 1.02;
+      setArcSpeed(5);
+      u.onend = () => { setArcSpeed(14); if (onDone) onDone(); };
+      u.onerror = () => { setArcSpeed(14); if (onDone) onDone(); };
+      window.speechSynthesis.speak(u);
+    }
+
+    function keywordReply(q) {
+      const t = q.toLowerCase();
+      const p = portfolioData.profile;
+      if (/(^|\b)(hi|hello|hey|namaste)(\b|$)/.test(t)) return 'Hello! Ask me about Ankith\'s projects, skills, internships (ISRO LEOS, IBM, Infosys), education, certifications, or contact info.';
+      if (t.includes('who') || t.includes('ankith') || t.includes('about') || t.includes('bio')) return p.bio;
+      if (t.includes('isro') || t.includes('leos') || t.includes('dynamiq') || t.includes('cp-sat')) return 'At LEOS, ISRO (Oct–Nov 2026), Ankith worked with Google OR-Tools CP-SAT and built DynamiQ — an adaptive assembly job scheduling and resource optimization system.';
+      if (t.includes('chitti')) return 'CHITTI-Voice-Assistant-AI is a Python voice assistant combining Eel, Pyttsx3, Speech Recognition, Google Gemini API, and web technologies.';
+      if (t.includes('sign') || t.includes('asl')) return 'The Sign Language Detection System uses OpenCV, MediaPipe hand landmarks, and a Scikit-learn Random Forest classifier for real-time ASL gesture recognition.';
+      if (t.includes('medgraph') || t.includes('medical') || t.includes('drug')) return 'MedGraphX is an AI-powered medical assistant using NetworkX knowledge graphs, Flask, Streamlit, MySQL, and Scikit-learn for food-drug interaction analysis.';
+      if (t.includes('project')) return 'Projects: ' + portfolioData.projects.map(x => x.title).join(' • ') + '.';
+      if (t.includes('skill') || t.includes('stack') || t.includes('tech')) return portfolioData.skills.map(g => g.category + ': ' + g.items.join(', ')).join(' • ');
+      if (t.includes('intern') || t.includes('experience') || t.includes('ibm') || t.includes('infosys')) return 'Internships: ' + portfolioData.internships.map(x => x.org + ' (' + x.role + ')').join(' • ') + '.';
+      if (t.includes('paper') || t.includes('publish')) return 'No finalized published papers are listed yet. Ankith can add them through the Admin Studio.';
+      if (t.includes('achievement') || t.includes('cert') || t.includes('hack') || t.includes('event')) return 'Ankith holds ' + portfolioData.credentials.length + ' verified entries across Certifications, Events, and Hackathons including IBM GenAI, NPTEL LLM, SAP Inside Track, UI5con, and HACK IITK 2026.';
+      if (t.includes('lead') || t.includes('club')) return portfolioData.leadership.map(l => l.role + ' — ' + l.org).join('; ') + '.';
+      if (t.includes('edu') || t.includes('cgpa') || t.includes('college') || t.includes('msruas')) return portfolioData.education.map(e => e.degree + ' (' + e.score + ')').join(' • ') + '.';
+      if (t.includes('contact') || t.includes('email') || t.includes('phone') || t.includes('hire')) return 'Email: ' + p.email + ' | Phone: ' + p.phone + ' | Bengaluru, India.';
+      return 'I can answer questions about Ankith\'s projects, skills, internships, achievements, published papers, leadership, education, or contact details.';
+    }
+
+    async function sendChitti(text) {
+      const clean = text.trim();
+      if (!clean) return;
+      appendMsg(clean, 'user');
+      if (clean.toLowerCase() === 'admin') { openAdminLogin(); return; }
+      const key = safeGet('local', GEMINI_KEY);
+      const model = safeGet('local', GEMINI_MODEL_KEY) || 'gemini-3.8-flash';
+      let reply = '';
+      if (key) {
+        try {
+          setArcSpeed(6);
+          const resp = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(key), {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ parts: [{ text: 'You are CHITTI, concise portfolio assistant for T Ramnarayan Srivatsankith. Answer strictly from this JSON:\n' + JSON.stringify(portfolioData, (key,value) => ['photos','portrait','img'].includes(key) ? undefined : value) + '\nUser: ' + clean }] }] })
+          });
+          const data = await resp.json();
+          reply = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] ? data.candidates[0].content.parts[0].text : '';
+        } catch (_) {}
+      }
+      if (!reply) reply = keywordReply(clean);
+      appendMsg(reply, 'bot');
+      speakText(reply, () => { if (liveOn) startLiveTurn(); });
+    }
+
+    function startLiveTurn() {
+      if (!liveOn || !SpeechRec) return;
+      try { if (activeRec) activeRec.abort(); } catch (_) {}
+      try {
+        activeRec = new SpeechRec();
+        activeRec.lang = 'en-IN';
+        setArcSpeed(5);
+        activeRec.onresult = ev => sendChitti(ev.results[0][0].transcript);
+        activeRec.onerror = () => { if (liveOn) setTimeout(startLiveTurn, 700); };
+        activeRec.start();
+      } catch (_) { stopLive(); }
+    }
+    function stopLive() {
+      liveOn = false;
+      const b = document.getElementById('chittiLiveBtn');
+      if (b) b.classList.remove('live-active');
+      try { if (activeRec) activeRec.abort(); } catch (_) {}
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      setArcSpeed(14);
+    }
+
+    async function api(path, method = 'GET', body) {
+      const headers = {};
+      const pdf = body instanceof File;
+      if (body) headers['Content-Type'] = pdf ? 'application/pdf' : 'application/json';
+      if (method === 'PUT' || path === 'auth/session') headers.Authorization = 'Bearer ' + safeGet('session', JWT_KEY);
+      const response = await fetch('/api/' + path, {method, headers, body: pdf ? body : JSON.stringify(body)});
+      if (response.status === 401) {
+        safeDel('session', JWT_KEY);
+        if (method === 'PUT') { closeOverlay('adminStudio'); openAdminLogin(); }
+      }
+      if (response.status === 204) return;
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.message || 'Request failed');
+      return result;
+    }
+    function hasValidJwt() {
+      try {
+        const payload = safeGet('session', JWT_KEY).split('.')[1];
+        return JSON.parse(atob(payload.replace(/-/g,'+').replace(/_/g,'/'))).exp * 1000 > Date.now();
+      } catch { return false; }
+    }
+
+    async function openAdminLogin() {
+      if (hasValidJwt()) {
+        try {
+          await api('auth/session');
+          openStudio('profile');
+          return;
+        } catch { safeDel('session', JWT_KEY); }
+      }
+
+      document.getElementById('admPass').value = '';
+      document.getElementById('admError').style.display = 'none';
+      document.getElementById('adminLoginModal').classList.add('open');
+    }
+    function openStudio(tab) {
+      if (!hasValidJwt()) { openAdminLogin(); return; }
+      document.querySelectorAll('.studio-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      renderStudioTab(tab);
+      document.getElementById('adminStudio').classList.add('open');
+    }
+    async function saveAndApply(candidate = portfolioData) {
+      if (pendingPhotos) return showToast('Wait for photo processing to finish.');
+      const names = candidate.skills.map(g => g.category.trim().toLowerCase());
+      if (names.includes('') || names.includes('other') || names.includes('computer science fundamentals') || new Set(names).size !== names.length)
+        return showToast('Specify a unique skill category.');
+      try {
+        await api('portfolio', 'PUT', candidate);
+        portfolioData = candidate;
+        renderAll();
+        showToast('Saved & applied live!');
+      } catch (error) { showToast(error.message); }
+    }
+    function signOutAdmin() { safeDel('session', JWT_KEY); location.reload(); }
+    function editSkills(panel) {
+      const standard = ['Programming Languages','Databases','Backend Development','Web Technologies','AI & Machine Learning','Tools & Libraries'];
+      const groups = portfolioData.skills;
+      for (const category of standard) {
+        if (!groups.some(g => g.category === category)) groups.push({category,items:[]});
+      }
+      panel.innerHTML = `<h3 style="margin-bottom:14px">Skills</h3>
+        <div class="admin-card">
+          <div class="field"><label for="skillSelect">Category</label><select id="skillSelect"></select></div>
+          <div class="field" id="skillCustom" hidden><label for="skillName">Specify category</label>
+            <input id="skillName" placeholder="Category name" maxlength="100"></div>
+          <div class="field"><label for="skillItems">Items (comma-separated)</label>
+            <textarea id="skillItems" rows="3"></textarea></div>
+          <button class="btn btn-ghost btn-xs" id="removeSkill" type="button" hidden>Remove category</button>
+        </div>`;
+      const select = panel.querySelector('#skillSelect');
+      const custom = panel.querySelector('#skillCustom');
+      const name = panel.querySelector('#skillName');
+      const items = panel.querySelector('#skillItems');
+      const remove = panel.querySelector('#removeSkill');
+      let group;
+      function load() {
+        group = groups[select.value];
+        custom.hidden = !!group && standard.includes(group.category);
+        remove.hidden = !group || custom.hidden;
+        name.value = group?.category || '';
+        items.value = group?.items.join(', ') || '';
+      }
+      function options(selected) {
+        select.replaceChildren();
+        const ordered = standard.map(c => groups.find(g => g.category === c))
+          .concat(groups.filter(g => !standard.includes(g.category)));
+        for (const g of ordered) select.add(new Option(g.category || 'Untitled',groups.indexOf(g)));
+        select.add(new Option('Other','new'));
+        select.value = selected ? String(groups.indexOf(selected)) : select.options[0].value;
+      }
+      select.onchange = load;
+      name.oninput = items.oninput = () => {
+        if (!group) {
+          group = {category:'',items:[]};
+          groups.push(group);
+          remove.hidden = false;
+        }
+        if (!custom.hidden) {
+          group.category = name.value.trim();
+          options(group);
+        }
+        group.items = items.value.split(',').map(s => s.trim()).filter(Boolean);
+      };
+      remove.onclick = () => {
+        groups.splice(groups.indexOf(group),1);
+        options();
+        load();
+      };
+      options();
+      load();
+    }
+
+    function photoGallery(section,index,editing = false) {
+      const photos = portfolioData[section][index].photos || [];
+      if (!photos.length) return '';
+      return '<div class="proof-photos">' + photos.map((src,n) =>
+        `<button type="button" aria-label="${editing ? 'Remove' : 'View'} photo ${n+1}"
+          onclick="proofAction('${section}',${index},${n},${editing},this)">
+          <img src="${esc(src)}" alt="Proof of work ${n+1}" loading="lazy">
+          ${editing ? '<span>Remove</span>' : ''}</button>`
+      ).join('') + '</div>';
+    }
+    function photoEditor(section,index) {
+      return `<div class="field"><label for="${section}Photos${index}">Photos</label>
+        <input id="${section}Photos${index}" type="file" accept="image/jpeg,image/png,image/webp" multiple
+          onchange="addPhotos(this,'${section}',${index})">
+        <div>${photoGallery(section,index,true)}</div></div>`;
+    }
+    function proofAction(section,index,n,editing,button) {
+      const item = portfolioData[section][index];
+      if (editing) {
+        item.photos.splice(n,1);
+        button.closest('.proof-photos').parentElement.innerHTML = photoGallery(section,index,true);
+        return;
+      }
+      showProof({title:item.title || item.org, category:section === 'projects' ? 'Project' : 'Internship',
+        issuer:item.role || '',date:item.duration || '',img:item.photos[n],note:`Photo ${n+1} of ${item.photos.length}`});
+    }
+
+    let pendingPhotos = 0;
+    async function addPhotos(input, section, index) {
+      const files = Array.from(input.files);
+      const item = portfolioData[section][index];
+      if (!files.length) return;
+      input.disabled = true;
+      pendingPhotos++;
+      try {
+        const added = [];
+        for (const file of files) {
+          if (!['image/jpeg','image/png','image/webp'].includes(file.type))
+            throw new Error('Select JPEG, PNG or WebP images.');
+          const image = await createImageBitmap(file);
+          const scale = Math.min(1,1600/Math.max(image.width,image.height));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1,Math.round(image.width*scale));
+          canvas.height = Math.max(1,Math.round(image.height*scale));
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = 'white';
+          ctx.fillRect(0,0,canvas.width,canvas.height);
+          ctx.drawImage(image,0,0,canvas.width,canvas.height);
+          image.close();
+          added.push(canvas.toDataURL('image/jpeg',0.84));
+        }
+        if (item.photos.length + added.length > 30) throw new Error('Use at most 30 photos per entry.');
+        item.photos.push(...added);
+        if (input.isConnected) input.nextElementSibling.innerHTML = photoGallery(section,index,true);
+        showToast('Photos ready. Use Save & Apply to publish.');
+      } catch (error) { showToast(error.message); }
+      finally { input.disabled = false; input.value = ''; pendingPhotos--; }
+    }
+
+    let resumeInfo = null;
+    function showResumeStatus(info) {
+      resumeInfo = info;
+      const status = document.getElementById('resumeStatus');
+      if (!status) return;
+      status.textContent = info.updatedAt
+        ? 'Published ' + new Date(info.updatedAt).toLocaleDateString() + '. Publishing a new PDF replaces it.'
+        : 'Your existing resume is available. Publish a new PDF to replace it.';
+      document.getElementById('viewResume').style.display = info.available ? 'inline-flex' : 'none';
+    }
+
+    function addResumeEditor(panel) {
+      const form = document.createElement('form');
+      form.className = 'admin-card';
+      form.innerHTML = '<h3 style="margin-bottom:8px">Resume</h3>' +
+        '<p id="resumeStatus" role="status" style="font-size:13px;color:var(--muted)">Checking published resume…</p>' +
+        '<div class="field"><label for="resumePdf">Public resume (PDF, up to 8 MB)</label>' +
+        '<input type="file" id="resumePdf" accept=".pdf,application/pdf" required></div>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:10px">' +
+        '<button class="btn btn-primary btn-sm" type="submit">Publish Resume</button>' +
+        '<a class="btn btn-secondary btn-sm" id="viewResume" href="/api/resume" target="_blank" rel="noopener noreferrer" style="display:none">View Resume &nearr;</a></div>';
+      panel.appendChild(form);
+      if (resumeInfo) showResumeStatus(resumeInfo);
+      else api('resume/status').then(showResumeStatus).catch(() => {
+        form.querySelector('#resumeStatus').textContent = 'Could not check the published resume.';
+      });
+      form.onsubmit = async e => {
+        e.preventDefault();
+        const input = form.querySelector('#resumePdf');
+        const file = input.files[0];
+        if (!file || !/\.pdf$/i.test(file.name) || file.size > 8 * 1024 * 1024)
+          return showToast('Choose a PDF up to 8 MB.');
+        const submit = form.querySelector('button');
+        input.disabled = submit.disabled = true;
+        submit.textContent = 'Publishing…';
+        try {
+          showResumeStatus(await api('resume','PUT',file));
+          form.reset();
+          showToast('Resume published');
+        } catch (error) { showToast(error.message); }
+        finally {
+          input.disabled = submit.disabled = false;
+          submit.textContent = 'Publish Resume';
+        }
+      };
+    }
+
+    function renderStudioTab(tab) {
+      const panel = document.getElementById('studioPanel');
+      const p = portfolioData.profile;
+      if (tab === 'profile') {
+        panel.innerHTML = '<h3 style="margin-bottom:14px;">Profile &amp; Hero</h3><div class="admin-card"><div class="grid-2">' +
+          '<div class="field"><label>Name</label><input value="' + esc(p.name) + '" oninput="portfolioData.profile.name=this.value"></div>' +
+          '<div class="field"><label>Subtitle</label><input value="' + esc(p.subtitle) + '" oninput="portfolioData.profile.subtitle=this.value"></div>' +
+          '<div class="field"><label>Email</label><input value="' + esc(p.email) + '" oninput="portfolioData.profile.email=this.value"></div>' +
+          '<div class="field"><label>Phone</label><input value="' + esc(p.phone) + '" oninput="portfolioData.profile.phone=this.value"></div>' +
+          '<div class="field"><label>Location</label><input value="' + esc(p.location) + '" oninput="portfolioData.profile.location=this.value"></div>' +
+          '<div class="field"><label>GitHub</label><input value="' + esc(p.github) + '" oninput="portfolioData.profile.github=this.value"></div>' +
+          '<div class="field"><label>LinkedIn</label><input value="' + esc(p.linkedin) + '" oninput="portfolioData.profile.linkedin=this.value"></div>' +
+          '<div class="field"><label for="instagramUrl">Instagram</label><input type="url" id="instagramUrl" placeholder="https://www.instagram.com/username/" value="' + esc(p.instagram) + '" oninput="portfolioData.profile.instagram=this.value.trim()"></div>' +
+          '</div><div class="field"><label>Bio</label><textarea rows="3" oninput="portfolioData.profile.bio=this.value">' + esc(p.bio) + '</textarea></div>' +
+          '<div style="display:flex;gap:8px;"><label class="btn btn-secondary btn-xs" style="cursor:pointer;">Upload Portrait<input type="file" accept="image/*" style="display:none" onchange="handlePortrait(event)"></label>' +
+          '<button type="button" class="btn btn-ghost btn-xs" onclick="resetPortrait();">Reset Portrait</button></div></div>';
+        addResumeEditor(panel);
+      } else if (tab === 'skills') {
+        editSkills(panel);
+      } else if (tab === 'projects') {
+        panel.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;"><h3>Projects</h3><button type="button" class="btn btn-primary btn-xs" onclick="portfolioData.projects.push({photos:[],id:\'p\'+Date.now(),title:\'New Project\',banner:\'graph\',tech:[\'Python\'],summary:\'Summary\',bullets:[\'Detail\'],repo:\'https://github.com/Srivatsankith\'});openStudio(\'projects\');">+ Add Project</button></div>' +
+          portfolioData.projects.map((pr, i) => '<div class="admin-card"><div class="grid-2"><div class="field"><label>Title</label><input value="' + esc(pr.title) + '" oninput="portfolioData.projects[' + i + '].title=this.value"></div><div class="field"><label>GitHub URL</label><input value="' + esc(pr.repo || '') + '" oninput="portfolioData.projects[' + i + '].repo=this.value"></div></div><div class="field"><label>Summary</label><textarea rows="2" oninput="portfolioData.projects[' + i + '].summary=this.value">' + esc(pr.summary) + '</textarea></div><div class="field"><label>Tech (comma-separated)</label><input value="' + esc((pr.tech || []).join(', ')) + '" oninput="portfolioData.projects[' + i + '].tech=this.value.split(\',\').map(s=>s.trim()).filter(Boolean)"></div>' + photoEditor(tab, i) + '<button type="button" class="btn btn-ghost btn-xs" onclick="portfolioData.projects.splice(' + i + ',1);openStudio(\'projects\');">Delete</button></div>').join('');
+      } else if (tab === 'internships') {
+        panel.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;"><h3>Internships</h3><button type="button" class="btn btn-primary btn-xs" onclick="portfolioData.internships.push({photos:[],id:\'i\'+Date.now(),org:\'Organization\',role:\'Intern\',duration:\'2026\',bullets:[\'Contribution\']});openStudio(\'internships\');">+ Add</button></div>' +
+          portfolioData.internships.map((it, i) => '<div class="admin-card"><div class="grid-2"><div class="field"><label>Organization</label><input value="' + esc(it.org) + '" oninput="portfolioData.internships[' + i + '].org=this.value"></div><div class="field"><label>Role</label><input value="' + esc(it.role) + '" oninput="portfolioData.internships[' + i + '].role=this.value"></div><div class="field"><label>Duration</label><input value="' + esc(it.duration) + '" oninput="portfolioData.internships[' + i + '].duration=this.value"></div></div><div class="field"><label>Bullets (one per line)</label><textarea rows="3" oninput="portfolioData.internships[' + i + '].bullets=this.value.split(\'\\n\').map(s=>s.trim()).filter(Boolean)">' + esc((it.bullets || []).join('\n')) + '</textarea></div>' + photoEditor(tab, i) + '<button type="button" class="btn btn-ghost btn-xs" onclick="portfolioData.internships.splice(' + i + ',1);openStudio(\'internships\');">Delete</button></div>').join('');
+      } else if (tab === 'credentials') {
+        panel.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;"><h3>Achievements</h3><div style="display:flex;gap:6px;"><button type="button" class="btn btn-secondary btn-xs" onclick="portfolioData.credentials.unshift({id:\'pp\'+Date.now(),title:\'Paper Title\',category:\'Published Papers\',issuer:\'Venue / Journal\',date:\'2026\',note:\'\',img:\'\'});openStudio(\'credentials\');">+ Add Paper</button><button type="button" class="btn btn-primary btn-xs" onclick="portfolioData.credentials.unshift({id:\'c\'+Date.now(),title:\'New Achievement\',category:\'Certifications\',issuer:\'Issuer\',date:\'2026\',note:\'\',img:\'\'});openStudio(\'credentials\');">+ Add Entry</button></div></div>' +
+          portfolioData.credentials.map((c, i) => '<div class="admin-card"><div class="grid-2"><div class="field"><label>Title</label><input value="' + esc(c.title) + '" oninput="portfolioData.credentials[' + i + '].title=this.value"></div><div class="field"><label>Category</label><select onchange="portfolioData.credentials[' + i + '].category=this.value">' + ['Certifications', 'Events', 'Hackathons', 'Published Papers'].map(cat => '<option ' + (c.category === cat ? 'selected' : '') + '>' + cat + '</option>').join('') + '</select></div><div class="field"><label>Issuer / Venue</label><input value="' + esc(c.issuer || '') + '" oninput="portfolioData.credentials[' + i + '].issuer=this.value"></div><div class="field"><label>Date / Year</label><input value="' + esc(c.date || '') + '" oninput="portfolioData.credentials[' + i + '].date=this.value"></div></div><div class="field"><label>Note / ID / Abstract</label><input value="' + esc(c.note || '') + '" oninput="portfolioData.credentials[' + i + '].note=this.value"></div><div style="display:flex;gap:8px;flex-wrap:wrap;"><label class="btn btn-secondary btn-xs" style="cursor:pointer;">Upload Proof Image<input type="file" accept="image/*" style="display:none" onchange="handleCredImg(event,' + i + ')"></label><button type="button" class="btn btn-ghost btn-xs" onclick="portfolioData.credentials[' + i + '].img=\'\';saveAndApply();">Remove Image</button><button type="button" class="btn btn-ghost btn-xs" onclick="portfolioData.credentials.splice(' + i + ',1);openStudio(\'credentials\');">Delete</button></div></div>').join('');
+      } else if (tab === 'leadership') {
+        panel.innerHTML = '<h3 style="margin-bottom:14px;">Leadership</h3>' + portfolioData.leadership.map((l, i) => '<div class="admin-card"><div class="grid-2"><div class="field"><label>Role</label><input value="' + esc(l.role) + '" oninput="portfolioData.leadership[' + i + '].role=this.value"></div><div class="field"><label>Organization</label><input value="' + esc(l.org) + '" oninput="portfolioData.leadership[' + i + '].org=this.value"></div></div><div class="field"><label>Description</label><textarea rows="2" oninput="portfolioData.leadership[' + i + '].desc=this.value">' + esc(l.desc) + '</textarea></div></div>').join('');
+      } else if (tab === 'education') {
+        panel.innerHTML = '<h3 style="margin-bottom:14px;">Education</h3>' + portfolioData.education.map((e, i) => '<div class="admin-card"><div class="grid-2"><div class="field"><label>Degree</label><input value="' + esc(e.degree) + '" oninput="portfolioData.education[' + i + '].degree=this.value"></div><div class="field"><label>Institution</label><input value="' + esc(e.inst) + '" oninput="portfolioData.education[' + i + '].inst=this.value"></div><div class="field"><label>Year</label><input value="' + esc(e.year) + '" oninput="portfolioData.education[' + i + '].year=this.value"></div><div class="field"><label>Score</label><input value="' + esc(e.score) + '" oninput="portfolioData.education[' + i + '].score=this.value"></div></div></div>').join('');
+      }
+    }
+    function handlePortrait(e) {
+      const f = e.target.files[0]; if (!f) return;
+      compressImg(f, 600, 0.82, url => saveAndApply({...portfolioData, portrait:url}));
+    }
+    function resetPortrait() { saveAndApply({...portfolioData, portrait:''}); }
+
+    function handleCredImg(e, i) {
+      const f = e.target.files[0]; if (!f) return;
+      compressImg(f, 900, 0.78, url => { portfolioData.credentials[i].img = url; saveAndApply(); });
+    }
+
+    /* =====================================================================
+       BOOT & EVENT LISTENERS
+       ===================================================================== */
+    document.addEventListener('DOMContentLoaded', async function () {
+      try {
+        try { portfolioData = await api('portfolio'); } catch { portfolioData = await api('defaults'); showToast('Showing defaults. Database unavailable.'); }
+        renderAll();
+        window.addEventListener('resize',alignChat);
+        new ResizeObserver(alignChat).observe(document.querySelector('.hero-grid'));
+        if (['/admin','/admin/','/admin.html'].includes(location.pathname)) openAdminLogin();
+
+
+        initChittiOrbGeometry();
+
+        // Launcher triggers
+        document.getElementById('chitti-bubble').addEventListener('click', openChitti);
+        document.getElementById('chitti-btn').addEventListener('click', () => {
+          if (document.getElementById('chitti-drawer').classList.contains('open')) closeChitti();
+          else openChitti();
+        });
+
+        // Mobile drawer
+        document.getElementById('mobMenuBtn').addEventListener('click', function () {
+          document.getElementById('mobDrawer').classList.toggle('open');
+        });
+        document.querySelectorAll('#mobDrawer a, #mobDrawer button').forEach(el => el.addEventListener('click', () => {
+          document.getElementById('mobDrawer').classList.remove('open');
+        }));
+
+        // Portrait controls
+        document.getElementById('portraitUploadInput').addEventListener('change', handlePortrait);
+        document.getElementById('portraitResetBtn').addEventListener('click', resetPortrait);
+
+        // Contact form
+        document.getElementById('contactForm').addEventListener('submit', async e => {
+          e.preventDefault();
+          const n = document.getElementById('cName').value.trim();
+          const em = document.getElementById('cEmail').value.trim();
+          const m = document.getElementById('cMessage').value.trim();
+          if (!n || !em || !m) { document.getElementById('contactStatus').textContent = 'Please fill all fields.'; return; }
+          const status = document.getElementById('contactStatus');
+          const form = e.currentTarget;
+          const submit = form.querySelector('button');
+          if (!form.reportValidity()) return;
+          submit.disabled = true;
+          status.textContent = 'Sending…';
+          try {
+            await api('contact', 'POST', {name:n,email:em,message:m});
+            form.reset();
+            status.textContent = 'Message received. Thank you!';
+          } catch { status.textContent = 'Unable to submit. Please try again.'; }
+          finally { submit.disabled = false; }
+
+        });
+
+        // CHITTI Controls
+        document.getElementById('chittiForm').addEventListener('submit', e => {
+          e.preventDefault();
+          const inp = document.getElementById('chittiInput');
+          const v = inp.value.trim(); if (!v) return;
+          inp.value = ''; sendChitti(v);
+        });
+        document.getElementById('chittiMicBtn').addEventListener('click', () => {
+          if (!SpeechRec) { showToast('Speech recognition unavailable'); return; }
+          try {
+            const rec = new SpeechRec(); rec.lang = 'en-IN';
+            setArcSpeed(5);
+            rec.onresult = ev => sendChitti(ev.results[0][0].transcript);
+            rec.onerror = () => setArcSpeed(14);
+            rec.onend = () => { if (!liveOn) setArcSpeed(14); };
+            rec.start();
+          } catch (_) { setArcSpeed(14); }
+        });
+        document.getElementById('chittiLiveBtn').addEventListener('click', function () {
+          if (liveOn) { stopLive(); return; }
+          if (!SpeechRec) { showToast('Live voice requires SpeechRecognition'); return; }
+          liveOn = true; this.classList.add('live-active');
+          startLiveTurn();
+        });
+
+        // Direct Admin Login Form
+        document.getElementById('adminLoginForm').addEventListener('submit', async e => {
+          e.preventDefault();
+          const email = document.getElementById('admEmail').value.trim();
+          const pw = document.getElementById('admPass').value;
+          const err = document.getElementById('admError');
+          try {
+            const {token} = await api('auth/login', 'POST', {username:email,password:pw});
+            if (!safeSet('session', JWT_KEY, token)) throw new Error();
+            document.getElementById('admPass').value = '';
+          } catch {
+            err.textContent = 'Sign-in failed. Check your username and password.';
+            err.style.display = 'block';
+            return;
+          }
+
+          closeOverlay('adminLoginModal');
+          showToast('Authenticated');
+          openStudio('profile');
+        });
+
+        // Admin Studio Tabs
+        document.querySelectorAll('.studio-tab').forEach(b => b.addEventListener('click', function () {
+          openStudio(this.dataset.tab);
+        }));
+
+        // Backdrop & Escape key
+        ['caseStudyDrawer', 'lightboxModal', 'adminLoginModal'].forEach(id => {
+          document.getElementById(id).addEventListener('click', function (e) { if (e.target === this) closeOverlay(id); });
+        });
+        document.addEventListener('keydown', e => {
+          if (e.key === 'Escape') ['caseStudyDrawer', 'lightboxModal', 'adminLoginModal', 'adminStudio'].forEach(closeOverlay);
+        });
+
+        // Subtle Hero Neural-Node Canvas
+        const canvas = document.getElementById('neuralCanvas');
+        if (canvas && canvas.getContext) {
+          const ctx = canvas.getContext('2d');
+          let w = 0, h = 0;
+          const nodes = [];
+          const resize = () => {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            w = canvas.offsetWidth || window.innerWidth;
+            h = canvas.offsetHeight || 540;
+            canvas.width = w * dpr; canvas.height = h * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          };
+          resize(); window.addEventListener('resize', resize);
+          for (let i = 0; i < 36; i++) {
+            nodes.push({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 0.25, vy: (Math.random() - 0.5) * 0.25, r: 1.25 + Math.random() * 1.5 });
+          }
+          const draw = () => {
+            ctx.clearRect(0, 0, w, h);
+            for (let i = 0; i < nodes.length; i++) {
+              const a = nodes[i];
+              a.x += a.vx; a.y += a.vy;
+              if (a.x < 0 || a.x > w) a.vx *= -1;
+              if (a.y < 0 || a.y > h) a.vy *= -1;
+              for (let j = i + 1; j < nodes.length; j++) {
+                const b = nodes[j];
+                const d = Math.hypot(a.x - b.x, a.y - b.y);
+                if (d < 130) {
+                  ctx.strokeStyle = 'rgba(255,255,255,' + ((1 - d / 130) * 0.14).toFixed(3) + ')';
+                  ctx.lineWidth = 0.7;
+                  ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+                }
+              }
+              ctx.fillStyle = 'rgba(255,255,255,0.45)';
+              ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.fill();
+            }
+            requestAnimationFrame(draw);
+          };
+          requestAnimationFrame(draw);
+        }
+      } catch (err) {
+        console.error('Init error:', err);
+      }
+    });
+  </script>
+</body>
+</html>
